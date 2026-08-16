@@ -236,7 +236,8 @@ public class VatRecipe implements Recipe<VatRecipeWrapper> {
             }
 
             int stageIngredientCount = buffer.readVarInt();
-            NonNullList<StageIngredient> stageIngredients = NonNullList.withSize(stageIngredientCount, null);
+            NonNullList<StageIngredient> stageIngredients =
+                    NonNullList.withSize(stageIngredientCount, StageIngredient.EMPTY);
 
             for (int i = 0; i < stageIngredientCount; i++) {
                 Ingredient ingredient = Ingredient.fromNetwork(buffer);
