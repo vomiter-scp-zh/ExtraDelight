@@ -2,6 +2,7 @@ package com.vomiter.extradelight.common;
 
 import com.vomiter.extradelight.registry.ExtraDelightItems;
 import com.vomiter.extradelight.registry.Fermentation;
+import com.vomiter.extradelight.registry.Strawberry;
 import com.vomiter.extradelight.registry.SummerCitrus;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.ComposterBlock;
@@ -13,6 +14,7 @@ public final class ExtraCompostable {
 
     public static void setup() {
         add(0.2F,
+                Strawberry.SLICED_STRAWBERRY.get(),
                 ExtraDelightItems.APPLE_LEAVES.get(),
                 ExtraDelightItems.BREAD_SLICE.get(),
                 ExtraDelightItems.CACTUS.get(),
@@ -75,13 +77,22 @@ public final class ExtraCompostable {
                 Fermentation.WILD_SOYBEAN_ITEM.get()
         );
 
+        add(0.3F, Strawberry.STRAWBERRY.get(), Strawberry.STRAWBERRY_SEED.get());
+        add(0.65F, Strawberry.WILD_STRAWBERRY_ITEM.get());
+
         add(0.85F,
+                Strawberry.STRAWBERRY_CHEESECAKE_SLICE.get(),
+                Strawberry.STRAWBERRY_SHORTCAKE_SLICE.get(),
+                Strawberry.STRAWBERRY_PIE_SLICE.get(),
                 ExtraDelightItems.CORN_COB_BUNDLE.get(),
                 ExtraDelightItems.CORN_HUSK_BUNDLE.get(),
                 ExtraDelightItems.DRIED_CORN_HUSK_BUNDLE.get()
         );
 
         add(1.0F,
+                Strawberry.STRAWBERRY_CHEESECAKE_ITEM.get(),
+                Strawberry.STRAWBERRY_SHORTCAKE_ITEM.get(),
+                Strawberry.STRAWBERRY_PIE_ITEM.get(),
                 ExtraDelightItems.BAD_FOOD.get()
         );
     }
