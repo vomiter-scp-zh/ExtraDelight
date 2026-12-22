@@ -400,26 +400,26 @@ public class ExtraDelightItems {
 
 
 	public static final RegistryObject<JarItem> JAR = ITEMS.register("jar", () -> new JarItem(ExtraDelightBlocks.JAR.get(),
-			new Item.Properties(), ""));
+			new Item.Properties().stacksTo(1), ""));
     public static final RegistryObject<JarItem> COPPER_JAR = ITEMS
             .register("copper_jar",
-                    () -> new JarItem(ExtraDelightBlocks.COPPER_JAR.get(), new Item.Properties(),
+                    () -> new JarItem(ExtraDelightBlocks.COPPER_JAR.get(), new Item.Properties().stacksTo(1),
                             "copper"));
     public static final RegistryObject<JarItem> IRON_JAR = ITEMS
             .register("iron_jar",
-                    () -> new JarItem(ExtraDelightBlocks.IRON_JAR.get(), new Item.Properties(),
+                    () -> new JarItem(ExtraDelightBlocks.IRON_JAR.get(), new Item.Properties().stacksTo(1),
                             "iron"));
     public static final RegistryObject<JarItem> GOLD_JAR = ITEMS
             .register("gold_jar",
-                    () -> new JarItem(ExtraDelightBlocks.GOLD_JAR.get(), new Item.Properties(),
+                    () -> new JarItem(ExtraDelightBlocks.GOLD_JAR.get(), new Item.Properties().stacksTo(1),
                             "gold"));
     public static final RegistryObject<JarItem> DIAMOND_JAR = ITEMS
             .register("diamond_jar",
-                    () -> new JarItem(ExtraDelightBlocks.DIAMOND_JAR.get(), new Item.Properties(),
+                    () -> new JarItem(ExtraDelightBlocks.DIAMOND_JAR.get(), new Item.Properties().stacksTo(1),
                             "diamond"));
     public static final RegistryObject<JarItem> NETHERITE_JAR = ITEMS
             .register("netherite_jar",
-                    () -> new JarItem(ExtraDelightBlocks.NETHERITE_JAR.get(), new Item.Properties(),
+                    () -> new JarItem(ExtraDelightBlocks.NETHERITE_JAR.get(), new Item.Properties().stacksTo(1),
                             "netherite"));
 
 

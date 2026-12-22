@@ -37,7 +37,13 @@ public class JarBlockEntity extends ExtraDelightCapabilityBlockEntity {
 	}
 
 	private FluidTank createFluidHandler() {
-		FluidTank tank = new FluidTank(FluidType.BUCKET_VOLUME) {
+        int bucketCount;
+        if(getBlockState().getBlock() instanceof JarBlock jarBlock){
+            bucketCount = jarBlock.sizeInBuckets;
+        } else {
+            bucketCount = 1;
+        }
+		FluidTank tank = new FluidTank(FluidType.BUCKET_VOLUME * bucketCount) {
 			@Override
 			protected void onContentsChanged() {
 				JarBlockEntity.this.requestModelDataUpdate();

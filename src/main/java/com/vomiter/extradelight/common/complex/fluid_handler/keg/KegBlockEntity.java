@@ -2,6 +2,7 @@ package com.vomiter.extradelight.common.complex.fluid_handler.keg;
 
 import javax.annotation.Nonnull;
 
+import com.vomiter.extradelight.common.complex.jar.JarBlock;
 import com.vomiter.extradelight.registry.ExtraDelightBlockEntities;
 import com.vomiter.extradelight.common.complex.cap.ExtraDelightCapabilityBlockEntity;
 import com.vomiter.extradelight.util.BlockEntityUtils;
@@ -36,7 +37,14 @@ public class KegBlockEntity extends ExtraDelightCapabilityBlockEntity {
 	}
 
 	private FluidTank createFluidHandler() {
-		FluidTank tank = new FluidTank(FluidType.BUCKET_VOLUME * 8) {
+        int bucketCount;
+        if(getBlockState().getBlock() instanceof KegBlock kegBlock){
+            bucketCount = kegBlock.sizeInBuckets;
+        } else {
+            bucketCount = 1;
+        }
+
+        FluidTank tank = new FluidTank(FluidType.BUCKET_VOLUME * bucketCount) {
 			@Override
 			protected void onContentsChanged() {
 				KegBlockEntity.this.requestModelDataUpdate();
