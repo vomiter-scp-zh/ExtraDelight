@@ -70,10 +70,10 @@ public class JarBlockEntity extends ExtraDelightCapabilityBlockEntity {
 
 			if (!i.isEmpty()) {
 				if (this.getTank().drain(250, IFluidHandler.FluidAction.SIMULATE).getAmount() == 250) {
+                    BlockEntityUtils.Inventory.givePlayerItemStack(
+                            BottleFluidRegistry.getBottleFromFluid(this.getTank().getFluid()).copy(), player, level,
+                            worldPosition);
 					this.getTank().drain(250, IFluidHandler.FluidAction.EXECUTE);
-					BlockEntityUtils.Inventory.givePlayerItemStack(
-							BottleFluidRegistry.getBottleFromFluid(this.getTank().getFluid()).copy(), player, level,
-							worldPosition);
 					player.getItemInHand(hand).shrink(1);
 					return true;
 				}
