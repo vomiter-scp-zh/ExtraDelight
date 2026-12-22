@@ -98,6 +98,7 @@ public class MixingBowlBlockEntity extends ExtraDelightCapabilityBlockEntity imp
 				var level = MixingBowlBlockEntity.this.getLevel();
 				if (level == null)
 					return;
+				MixingBowlBlockEntity.this.setupRecipe();
 				MixingBowlBlockEntity.this.requestModelDataUpdate();
 				level.sendBlockUpdated(MixingBowlBlockEntity.this.getBlockPos(),
 						MixingBowlBlockEntity.this.getBlockState(), MixingBowlBlockEntity.this.getBlockState(),

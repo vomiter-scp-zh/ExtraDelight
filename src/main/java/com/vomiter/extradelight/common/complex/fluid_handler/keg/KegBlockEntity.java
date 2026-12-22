@@ -63,11 +63,10 @@ public class KegBlockEntity extends ExtraDelightCapabilityBlockEntity {
 
 			if (!i.isEmpty()) {
 				if (this.getTank().drain(250, IFluidHandler.FluidAction.SIMULATE).getAmount() == 250) {
+					ItemStack bottledFluid = BottleFluidRegistry.getBottleFromFluid(this.getTank().getFluid()).copy();
 					this.getTank().drain(250, IFluidHandler.FluidAction.EXECUTE);
-//					inputItem.shrink(1);
-//					this.items.setStackInSlot(BUCKET_SLOT_OUT, i);
 					BlockEntityUtils.Inventory.givePlayerItemStack(
-							BottleFluidRegistry.getBottleFromFluid(this.getTank().getFluid()).copy(), player, level,
+								bottledFluid, player, level,
 							worldPosition);
 					player.getItemInHand(hand).shrink(1);
 					return true;
