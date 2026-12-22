@@ -1,6 +1,8 @@
 package com.vomiter.extradelight.common.complex.cap;
 
 import com.vomiter.extradelight.ExtraDelight;
+import com.vomiter.extradelight.common.complex.jar.JarBlock;
+import com.vomiter.extradelight.common.complex.jar.JarItem;
 import com.vomiter.extradelight.common.complex.portable.chocolatebox.ChocolateBoxBlock;
 import com.vomiter.extradelight.common.complex.portable.chocolatebox.ChocolateBoxBlockEntity;
 import com.vomiter.extradelight.common.complex.portable.picnicbasket.PicnicBasketBlock;
@@ -259,10 +261,11 @@ public class ExtraDelightCapabilities {
             );
         });
 
-        if(stack.is(ExtraDelightItems.JAR.get())){
+        if(stack.getItem() instanceof JarItem jarItem && jarItem.getBlock() instanceof JarBlock jarBlock){
+            int volume = jarBlock.sizeInBuckets * 1000;
             event.addCapability(
                     ResourceLocation.fromNamespaceAndPath(ExtraDelight.MOD_ID, "block_entity_fluid"),
-                    new BlockEntityTagFluidHandlerProvider(stack, 1000)
+                    new BlockEntityTagFluidHandlerProvider(stack, volume)
             );
         }
     }

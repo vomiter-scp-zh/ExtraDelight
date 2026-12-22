@@ -46,8 +46,6 @@ public class JuicerRenderer implements BlockEntityRenderer<JuicerBlockEntity> {
 	public JuicerRenderer(BlockEntityRendererProvider.Context cxt) {
 		crank = BakedModelRenderable.of(crankRC).withModelDataContext();
 		plate = BakedModelRenderable.of(plateRC).withModelDataContext();
-        ExtraDelight.LOGGER.info("JUICER STANDALONE MODELS = {}", crankRC);
-        ExtraDelight.LOGGER.info("JUICER STANDALONE MODELS = {}", plateRC);
     }
 
 	@Override

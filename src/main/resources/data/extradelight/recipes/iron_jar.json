@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "e": {
+      "item": "minecraft:ender_pearl"
+    },
+    "i": {
+      "tag": "forge:ingots/iron"
+    },
+    "j": {
+      "item": "extradelight:copper_jar"
+    }
+  },
+  "pattern": [
+    " e ",
+    "iji",
+    " i "
+  ],
+  "result": {
+    "count": 1,
+    "item": "extradelight:iron_jar"
+  }
+}

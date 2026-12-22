@@ -387,10 +387,42 @@ public class ExtraDelightItems {
             () -> new BlockItem(ExtraDelightBlocks.TAP.get(), new Item.Properties()));
     public static final RegistryObject<Item> KEG = ITEMS.register("keg_item",
             () -> new BlockItem(ExtraDelightBlocks.KEG.get(), new Item.Properties()));
+    public static final RegistryObject<Item> COPPER_KEG = ITEMS.register("copper_keg_item",
+            () -> new BlockItem(ExtraDelightBlocks.COPPER_KEG.get(), new Item.Properties()));
+    public static final RegistryObject<Item> IRON_KEG = ITEMS.register("iron_keg_item",
+            () -> new BlockItem(ExtraDelightBlocks.IRON_KEG.get(), new Item.Properties()));
+    public static final RegistryObject<Item> GOLD_KEG = ITEMS.register("gold_keg_item",
+            () -> new BlockItem(ExtraDelightBlocks.GOLD_KEG.get(), new Item.Properties()));
+    public static final RegistryObject<Item> DIAMOND_KEG = ITEMS.register("diamond_keg_item",
+            () -> new BlockItem(ExtraDelightBlocks.DIAMOND_KEG.get(), new Item.Properties()));
+    public static final RegistryObject<Item> NETHERITE_KEG = ITEMS.register("netherite_keg_item",
+            () -> new BlockItem(ExtraDelightBlocks.NETHERITE_KEG.get(), new Item.Properties()));
 
 
-	public static final RegistryObject<Item> JAR = ITEMS.register("jar", () -> new JarItem(ExtraDelightBlocks.JAR.get(),
-			new Item.Properties()));
+	public static final RegistryObject<JarItem> JAR = ITEMS.register("jar", () -> new JarItem(ExtraDelightBlocks.JAR.get(),
+			new Item.Properties(), ""));
+    public static final RegistryObject<JarItem> COPPER_JAR = ITEMS
+            .register("copper_jar",
+                    () -> new JarItem(ExtraDelightBlocks.COPPER_JAR.get(), new Item.Properties(),
+                            "copper"));
+    public static final RegistryObject<JarItem> IRON_JAR = ITEMS
+            .register("iron_jar",
+                    () -> new JarItem(ExtraDelightBlocks.IRON_JAR.get(), new Item.Properties(),
+                            "iron"));
+    public static final RegistryObject<JarItem> GOLD_JAR = ITEMS
+            .register("gold_jar",
+                    () -> new JarItem(ExtraDelightBlocks.GOLD_JAR.get(), new Item.Properties(),
+                            "gold"));
+    public static final RegistryObject<JarItem> DIAMOND_JAR = ITEMS
+            .register("diamond_jar",
+                    () -> new JarItem(ExtraDelightBlocks.DIAMOND_JAR.get(), new Item.Properties(),
+                            "diamond"));
+    public static final RegistryObject<JarItem> NETHERITE_JAR = ITEMS
+            .register("netherite_jar",
+                    () -> new JarItem(ExtraDelightBlocks.NETHERITE_JAR.get(), new Item.Properties(),
+                            "netherite"));
+
+
     public static final RegistryObject<Item> WHISK = ITEMS.register("whisk",
             () -> new SwordItem(Tiers.WOOD, 0, 0, new Item.Properties()));
 

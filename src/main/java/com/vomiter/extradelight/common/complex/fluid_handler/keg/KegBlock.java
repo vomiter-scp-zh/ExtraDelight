@@ -13,10 +13,12 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.NotNull;
 
 public class KegBlock extends RotatedPillarBlock implements EntityBlock {
+    public final int sizeInBuckets;
+    public KegBlock(Properties p_49795_, int sizeInBuckets) {
 
-	public KegBlock(Properties p_49795_) {
-		super(p_49795_);
-	}
+        super(p_49795_);
+        this.sizeInBuckets = sizeInBuckets;
+    }
 
 	@Override
 	public BlockEntity newBlockEntity(BlockPos p_153215_, BlockState p_153216_) {

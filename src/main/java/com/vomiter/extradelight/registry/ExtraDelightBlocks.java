@@ -720,10 +720,30 @@ public class ExtraDelightBlocks {
 	public static final RegistryObject<Block> WILD_MALLOW_ROOT = BLOCKS.register("wild_mallow_root",
 			() -> new WildCropBlock(MobEffects.SLOW_FALLING, 6, Block.Properties.copy(Blocks.TALL_GRASS)));
     public static final RegistryObject<KegBlock> KEG = BLOCKS.register("keg_block",
-            () -> new KegBlock(BlockBehaviour.Properties.copy(Blocks.BARREL)));
-
+            () -> new KegBlock(BlockBehaviour.Properties.copy(Blocks.BARREL), 8));
+    public static final RegistryObject<KegBlock> COPPER_KEG = BLOCKS.register("copper_keg_block",
+            () -> new KegBlock(BlockBehaviour.Properties.copy(Blocks.BARREL), 16));
+    public static final RegistryObject<KegBlock> IRON_KEG = BLOCKS.register("iron_keg_block",
+            () -> new KegBlock(BlockBehaviour.Properties.copy(Blocks.BARREL), 32));
+    public static final RegistryObject<KegBlock> GOLD_KEG = BLOCKS.register("gold_keg_block",
+            () -> new KegBlock(BlockBehaviour.Properties.copy(Blocks.BARREL), 64));
+    public static final RegistryObject<KegBlock> DIAMOND_KEG = BLOCKS.register("diamond_keg_block",
+            () -> new KegBlock(BlockBehaviour.Properties.copy(Blocks.BARREL), 128));
+    public static final RegistryObject<KegBlock> NETHERITE_KEG = BLOCKS.register("netherite_keg_block",
+            () -> new KegBlock(BlockBehaviour.Properties.copy(Blocks.BARREL), 256));
+    
 	public static final RegistryObject<JarBlock> JAR = BLOCKS.register("jar",
-			() -> new JarBlock(BlockBehaviour.Properties.copy(Blocks.GLASS)));
+			() -> new JarBlock(BlockBehaviour.Properties.copy(Blocks.GLASS), 1));
+    public static final RegistryObject<JarBlock> COPPER_JAR = BLOCKS.register("copper_jar",
+            () -> new JarBlock(BlockBehaviour.Properties.copy(Blocks.GLASS), 2));
+    public static final RegistryObject<JarBlock> IRON_JAR = BLOCKS.register("iron_jar",
+            () -> new JarBlock(BlockBehaviour.Properties.copy(Blocks.GLASS), 4));
+    public static final RegistryObject<JarBlock> GOLD_JAR = BLOCKS.register("gold_jar",
+            () -> new JarBlock(BlockBehaviour.Properties.copy(Blocks.GLASS), 8));
+    public static final RegistryObject<JarBlock> DIAMOND_JAR = BLOCKS.register("diamond_jar",
+            () -> new JarBlock(BlockBehaviour.Properties.copy(Blocks.GLASS), 16));
+    public static final RegistryObject<JarBlock> NETHERITE_JAR = BLOCKS.register("netherite_jar",
+            () -> new JarBlock(BlockBehaviour.Properties.copy(Blocks.GLASS), 32));
 
 	public static final RegistryObject<RotatedPillarBlock> STRIPPED_FRUIT_LOG = BLOCKS.register("stripped_fruit_log",
 			() -> new RotatedPillarBlock(Block.Properties.copy(Blocks.ACACIA_LOG)));

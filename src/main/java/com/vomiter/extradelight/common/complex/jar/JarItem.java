@@ -35,10 +35,12 @@ import net.minecraftforge.items.ItemStackHandler;
 import vectorwing.farmersdelight.client.ClientSetup;
 
 public class JarItem extends BlockItem implements IDisplayInteractable {
+    public final String upgrade;
 
-	public JarItem(JarBlock jarBlock, Properties p_41383_) {
+	public JarItem(JarBlock jarBlock, Properties p_41383_, String upgrade) {
 		super(jarBlock, p_41383_);
-	}
+        this.upgrade = upgrade;
+    }
 
 	@Override
 	public void appendHoverText(ItemStack stack, Level context, List<Component> tooltipComponents,

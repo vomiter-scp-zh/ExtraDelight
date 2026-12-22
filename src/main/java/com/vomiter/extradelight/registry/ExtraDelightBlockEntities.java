@@ -14,6 +14,8 @@ import com.vomiter.extradelight.common.complex.displays.wreath.WreathEntity;
 import com.vomiter.extradelight.common.complex.cabinet.sink.SinkCabinetBlockEntity;
 import com.vomiter.extradelight.common.complex.dynamic_feast.DynamicContainerFeastBlock;
 import com.vomiter.extradelight.common.complex.dynamic_feast.DynamicContainerFeastBlockEntity;
+import com.vomiter.extradelight.common.complex.fluid_handler.keg.KegBlock;
+import com.vomiter.extradelight.common.complex.jar.JarBlock;
 import com.vomiter.extradelight.common.complex.jar.JarBlockEntity;
 import com.vomiter.extradelight.common.complex.portable.chocolatebox.ChocolateBoxBlockEntity;
 import com.vomiter.extradelight.common.complex.fluid_handler.funnel.FunnelBlockEntity;
@@ -103,8 +105,9 @@ public class ExtraDelightBlockEntities {
             () -> BlockEntityType.Builder.of(TapBlockEntity::new, ExtraDelightBlocks.TAP.get()).build(null));
 
     public static final RegistryObject<BlockEntityType<KegBlockEntity>> KEG = TILES.register("keg",
-            () -> BlockEntityType.Builder.of(KegBlockEntity::new, ExtraDelightBlocks.KEG.get()).build(null));
-
+            () -> BlockEntityType.Builder.of(KegBlockEntity::new,
+                    ForgeRegistries.BLOCKS.getValues().stream().filter(block -> block instanceof KegBlock).toArray(Block[]::new)
+            ).build(null));
 
     public static final RegistryObject<BlockEntityType<FoodDisplayEntity>> FOOD_DISPLAY = TILES
             .register("food_display", () -> BlockEntityType.Builder
@@ -182,7 +185,9 @@ public class ExtraDelightBlockEntities {
                     .of(JarDisplayBlockEntity::new, Fermentation.JAR_DISPLAY_BLOCK.get()).build(null));
 
     public static final RegistryObject<BlockEntityType<JarBlockEntity>> JAR = TILES.register("jar",
-            () -> BlockEntityType.Builder.of(JarBlockEntity::new, ExtraDelightBlocks.JAR.get()).build(null));
+            () -> BlockEntityType.Builder.of(JarBlockEntity::new,
+                    ForgeRegistries.BLOCKS.getValues().stream().filter(block -> block instanceof JarBlock).toArray(Block[]::new)
+            ).build(null));
 
 
 

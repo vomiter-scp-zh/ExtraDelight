@@ -1800,5 +1800,15 @@
   "tooltip.farmersdelight.tea": "Minor Instant Health, Comfort",
   "tooltip.farmersdelight.tomato_juice": "Minor Instant Health",
   "tooltip.farmersdelight.xocolati": "Medium Fire Resist, Removes 1 Harmful Effect",
-  "tooltip.see_more": "Shift for more..."
+  "tooltip.see_more": "Shift for more...",
+  "block.extradelight.copper_jar": "Copper Jar",
+  "block.extradelight.copper_keg_block": "Copper Keg",
+  "block.extradelight.diamond_jar": "Diamond Jar",
+  "block.extradelight.diamond_keg_block": "Diamond Keg",
+  "block.extradelight.gold_jar": "Gold Jar",
+  "block.extradelight.gold_keg_block": "Gold Keg",
+  "block.extradelight.iron_jar": "Iron Jar",
+  "block.extradelight.iron_keg_block": "Iron Keg",
+  "block.extradelight.netherite_jar": "Netherite Jar",
+  "block.extradelight.netherite_keg_block": "Netherite Keg"
 }

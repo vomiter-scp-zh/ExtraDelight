@@ -31,9 +31,14 @@ import org.jetbrains.annotations.NotNull;
 public class JarBlock extends Block implements EntityBlock {
 	protected static final VoxelShape SHAPE = Block.box(5.0D, 0.0D, 5.0D, 11.0D, 9.0D, 11.0D);
 
-	public JarBlock(Properties properties) {
-		super(properties);
-	}
+    public final int sizeInBuckets;
+
+    public JarBlock(Properties properties, int sizeInBuckets) {
+
+        super(properties);
+
+        this.sizeInBuckets = sizeInBuckets;
+    }
 
 	@Override
 	public BlockEntity newBlockEntity(BlockPos p_153215_, BlockState p_153216_) {
