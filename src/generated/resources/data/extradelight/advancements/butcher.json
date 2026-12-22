@@ -157,6 +157,18 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "blood_chocolate_dipped_strawberry": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:blood_chocolate_dipped_strawberry"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "blood_chocolate_dipped_sweet_berry": {
       "conditions": {
         "items": [
@@ -614,6 +626,9 @@
     ],
     [
       "blood_chocolate_dipped_coffee_bean"
+    ],
+    [
+      "blood_chocolate_dipped_strawberry"
     ],
     [
       "sos"

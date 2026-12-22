@@ -1,4 +1,4 @@
-// 1.20.1	2026-07-07T19:12:14.4803141	Datapack registries: extradelight
+// 1.20.1	2026-12-22T22:35:44.3029768	Datapack registries: extradelight
 f3c25b4baa306ed75847ff3cdbe2757144273c73 data/extradelight/forge/biome_modifier/apple_tree.json
 58d07721b91b5a6928f79ec20fcee6690a7d6eda data/extradelight/forge/biome_modifier/cinnamon_tree.json
 63eb4afc456322c91e64224d66d47ef403c5eed2 data/extradelight/forge/biome_modifier/grapefruit_tree.json
@@ -16,3 +16,4 @@ d1616f3a0e96b6cc96c01bf21dd9e480e1ddf3b3 data/extradelight/forge/biome_modifier/
 9de383236dc726b0b45dda7a34389d41b0c730c7 data/extradelight/forge/biome_modifier/patch_wild_mint.json
 dd324ee25cf46960a211b42fd021d54fac61667d data/extradelight/forge/biome_modifier/patch_wild_peanut.json
 0496190b3ee2cee451284e572d0feb5541c5a437 data/extradelight/forge/biome_modifier/patch_wild_soybean.json
+d66b8722de2159d93b284a2b7b2cc0081cf4cfe9 data/extradelight/forge/biome_modifier/patch_wild_strawberry.json

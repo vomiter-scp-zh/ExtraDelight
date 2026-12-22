@@ -1,4 +1,4 @@
-// 1.20.1	2026-07-14T17:06:24.5057986	Tags for minecraft:item mod id extradelight2
+// 1.20.1	2026-12-22T22:35:44.2885345	Tags for minecraft:item mod id extradelight2
 4c104708c8d6bfb93e40e6d3a15340c1324dfbda data/create/tags/items/upright_on_belt.json
 f3feb8add6ad4d1965020d026feb1c132a550aef data/c/tags/items/foods/cake/slice.json
 ca74aa11573b3225b62eadb8f512c3fbfe4b5ac5 data/c/tags/items/ice/cubes.json
@@ -67,11 +67,11 @@ ac14929b89319f946d0767fdc8dba1b78097239e data/pizzadelight/tags/items/sliced_ing
 3bfb5be2481cf48cc44fb8bc0d77d6756103f889 data/sereneseasons/tags/items/spring_crops.json
 7a4ae76cb07fce50122ff796ba0fdb7c7e4abcc9 data/sereneseasons/tags/items/summer_crops.json
 b87e58b2e4fe4b38b98740a855d8773cbcb5fba1 data/sereneseasons/tags/items/winter_crops.json
-23f37b75171838b77e1b8511afa972fd25cd0084 data/toughasnails/tags/items/cooling_consumed_items.json
-219ed5f734f0eb8ae830417cf0621f8385dc1ea9 data/toughasnails/tags/items/drinks.json
+06c09c06f092b7fec3781f40acc39ba05342c878 data/toughasnails/tags/items/cooling_consumed_items.json
+fd23220880548f13eb9e5c753594fe87bb439499 data/toughasnails/tags/items/drinks.json
 4c641a9fd458bfdd56c2ac44da338c7572a2e3d1 data/toughasnails/tags/items/heating_consumed_items.json
-57b5527600de310621104348285654b5fd53aa9a data/toughasnails/tags/items/thirst/2_thirst_drinks.json
+2ca4ed46a9e0dcd980ebd24be4f600b658193207 data/toughasnails/tags/items/thirst/2_thirst_drinks.json
 09669d4c015628e826abd18d9c59003a9316600a data/toughasnails/tags/items/thirst/4_thirst_drinks.json
 14e18f3ea451ef5c4243cc3515aa6a75be073255 data/toughasnails/tags/items/thirst/5_thirst_drinks.json
 fb5b9dd94055b43dc8ac127dfc11d0fba3163b2c data/toughasnails/tags/items/thirst/6_thirst_drinks.json
-c113ccde1d6318b3740fe1f30ffcd85dc682d537 data/toughasnails/tags/items/thirst/8_thirst_drinks.json
+8f66526336dfe1c4db8562f261be931160461d1c data/toughasnails/tags/items/thirst/8_thirst_drinks.json

@@ -1,10 +1,4 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "create"
-    }
-  ],
   "type": "create:mixing",
   "ingredients": [
     {
@@ -17,7 +11,7 @@
       "tag": "extradelight:processed/grapefruit"
     },
     {
-      "tag": "extradelight:processed/beetroot"
+      "item": "extradelight:roasted_beetroot"
     },
     {
       "tag": "c:salt"
@@ -35,6 +29,12 @@
     {
       "count": 2,
       "id": "extradelight:grapefruit_beetroot_salad"
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
     }
   ]
 }

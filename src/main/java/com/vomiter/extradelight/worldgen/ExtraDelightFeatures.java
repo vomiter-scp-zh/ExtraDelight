@@ -4,6 +4,7 @@ package com.vomiter.extradelight.worldgen;
 import com.vomiter.extradelight.ExtraDelight;
 import com.vomiter.extradelight.registry.ExtraDelightBlocks;
 import com.vomiter.extradelight.registry.Fermentation;
+import com.vomiter.extradelight.registry.Strawberry;
 import com.vomiter.extradelight.worldgen.features.CornMazeFeature;
 import com.vomiter.extradelight.worldgen.features.CornMazeRail;
 import com.vomiter.extradelight.worldgen.features.crops.WildBushStageFourFeature;
@@ -45,7 +46,10 @@ public class ExtraDelightFeatures {
 	public static final RegistryObject<WildCropFeature> PATCH_WILD_SOYBEAN = FEATURES
 			.register("wild_soybean", () -> new WildCropFeature(Fermentation.WILD_SOYBEAN.get()));
 
-	public static final RegistryObject<CinnamonTreeFeature> PATCH_CINNAMON_TREE = FEATURES
+    public static final RegistryObject<WildCropFeature> PATCH_WILD_STRAWBERRY = FEATURES
+            .register("wild_strawberry", () -> new WildCropFeature(Strawberry.WILD_STRAWBERRY.get()));
+
+    public static final RegistryObject<CinnamonTreeFeature> PATCH_CINNAMON_TREE = FEATURES
 			.register("cinnamon_tree", CinnamonTreeFeature::new);
 	
 	public static final RegistryObject<CinnamonTreeFeature> PATCH_HAZELNUT_TREE = FEATURES

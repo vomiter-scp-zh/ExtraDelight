@@ -55,6 +55,7 @@
     "#c:storage_blocks_lemon",
     "#c:storage_blocks_lime",
     "#c:storage_blocks_orange",
-    "#c:storage_blocks_grapefruit"
+    "#c:storage_blocks_grapefruit",
+    "#c:storage_blocks_strawberry"
   ]
 }

@@ -432,4 +432,14 @@ public class EDFoods {
     public static final FoodProperties KYIV_CAKE_SLICE = new EDFoodPropertyBuilder().nutrition(3).saturationMod(0.6f).effect(COMFORT_BRIEF, 1F).build();
     public static final FoodProperties BAKED_ALASKA_SLICE = new EDFoodPropertyBuilder().nutrition(3).saturationMod(0.6f).effect(COMFORT_MEDIUM, 1F).build();
     public static final FoodProperties MELON_FRUIT_SALAD = new EDFoodPropertyBuilder().nutrition(8).saturationMod(0.6f).effect(REGENERATION_BRIEF, 1F).usingConvertsTo(Items.BOWL).build();
+
+    public static final FoodProperties STRAWBERRY = new EDFoodPropertyBuilder().nutrition(2).saturationMod(0.1f).build();
+    public static final FoodProperties ROASTED_BEET = new EDFoodPropertyBuilder().nutrition(3).saturationMod(0.6f).build();
+    public static final FoodProperties STRAWBERRY_CLOUD_CAKE = new EDFoodPropertyBuilder().nutrition(2).saturationMod(0.3f).effect(NOURISHMENT_BRIEF, 1F).usingConvertsTo(Items.BOWL).build();
+    public static final FoodProperties STRAWBERRY_MOUSSE = new EDFoodPropertyBuilder().nutrition(4).saturationMod(0.4f).effect(NOURISHMENT_BRIEF, 1F).usingConvertsTo(Items.GLASS_BOTTLE).build();
+    public static final FoodProperties STRAWBERRY_PASTA = new EDFoodPropertyBuilder().nutrition(8).saturationMod(0.3f).effect(NOURISHMENT_MEDIUM, 1F).usingConvertsTo(Items.BOWL).build();
+    public static final FoodProperties STRAWBERRY_BEETROOT_SALAD = new EDFoodPropertyBuilder().nutrition(5).saturationMod(0.6f).effect(NOURISHMENT_MEDIUM, 1F).usingConvertsTo(Items.BOWL).build();
+    public static final FoodProperties STRAWBERRY_FIELDS_SALAD = new EDFoodPropertyBuilder().nutrition(5).saturationMod(0.6f).effect(NOURISHMENT_MEDIUM, 1F).usingConvertsTo(Items.BOWL).build();
+    public static final FoodProperties DIPPED_STRAWBERRY = new EDFoodPropertyBuilder().nutrition(2).saturationMod(0.1f).effect(COMFORT_BRIEF, 1F).alwaysEat().build();
+
 }

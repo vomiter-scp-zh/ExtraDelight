@@ -373,6 +373,18 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "dark_chocolate_dipped_strawberry": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:dark_chocolate_dipped_strawberry"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "dark_chocolate_dipped_sweet_berry": {
       "conditions": {
         "items": [
@@ -535,6 +547,18 @@
           {
             "items": [
               "extradelight:milk_chocolate_dipped_marshmallow"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "milk_chocolate_dipped_strawberry": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:milk_chocolate_dipped_strawberry"
             ]
           }
         ]
@@ -757,6 +781,18 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "white_chocolate_dipped_strawberry": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:white_chocolate_dipped_strawberry"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "white_chocolate_dipped_sweet_berry": {
       "conditions": {
         "items": [
@@ -818,6 +854,9 @@
     ],
     [
       "white_chocolate_dipped_bacon"
+    ],
+    [
+      "milk_chocolate_dipped_strawberry"
     ],
     [
       "candy_red"
@@ -892,6 +931,9 @@
       "white_chocolate_truffle"
     ],
     [
+      "white_chocolate_dipped_strawberry"
+    ],
+    [
       "caramel_candy"
     ],
     [
@@ -920,6 +962,9 @@
     ],
     [
       "fudge"
+    ],
+    [
+      "dark_chocolate_dipped_strawberry"
     ],
     [
       "butterscotch"

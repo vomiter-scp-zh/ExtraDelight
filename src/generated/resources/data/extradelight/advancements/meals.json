@@ -1369,6 +1369,18 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "roasted_beetroot": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:roasted_beetroot"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "roasted_carrot": {
       "conditions": {
         "items": [
@@ -1495,6 +1507,42 @@
           {
             "items": [
               "extradelight:stirfry"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "strawberrry_fields_salad": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:strawberrry_fields_salad"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "strawberry_beetroot_salad": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:strawberry_beetroot_salad"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "strawberry_pasta": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:strawberry_pasta"
             ]
           }
         ]
@@ -1666,10 +1714,16 @@
       "apple_slaw"
     ],
     [
+      "strawberry_beetroot_salad"
+    ],
+    [
       "french_fries"
     ],
     [
       "fried_chicken"
+    ],
+    [
+      "strawberrry_fields_salad"
     ],
     [
       "curry"
@@ -1861,6 +1915,9 @@
       "borscht"
     ],
     [
+      "roasted_beetroot"
+    ],
+    [
       "roasted_apple"
     ],
     [
@@ -1970,6 +2027,9 @@
     ],
     [
       "hotdish"
+    ],
+    [
+      "strawberry_pasta"
     ],
     [
       "croque_madame"

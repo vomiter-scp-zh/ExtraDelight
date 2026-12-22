@@ -266,7 +266,12 @@ public class ExtraDelightFluids {
 					.setNearDistance(-15),
 			ExtraDelightBlocks.EGG_WHITE_FLUID_BLOCK, ExtraDelightItems.EGG_WHITE_FLUID_BUCKET, FLUID_TYPES, FLUIDS, 3);
 
-	public static void register(IEventBus modBus) {
+    public static FluidRegistration STRAWBERRY_JUICE = new FluidRegistration("strawberry_juice",
+            () -> new BasicFluid(0xffde1a00, 0xffde1a00,
+                    BasicFluid.Properties.create().supportsBoating(true).canHydrate(true)),
+            Strawberry.STRAWBERRY_JUICE_FLUID_BLOCK, Strawberry.STRAWBERRY_JUICE_FLUID_BUCKET, FLUID_TYPES, FLUIDS);
+
+    public static void register(IEventBus modBus) {
 		FLUID_TYPES.register(modBus);
 		FLUIDS.register(modBus);
 	}

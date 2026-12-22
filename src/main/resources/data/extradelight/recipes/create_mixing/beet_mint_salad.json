@@ -1,20 +1,14 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "create"
-    }
-  ],
   "type": "create:mixing",
   "ingredients": [
     {
       "item": "minecraft:bowl"
     },
     {
-      "tag": "extradelight:processed/beetroot"
+      "item": "extradelight:roasted_beetroot"
     },
     {
-      "tag": "extradelight:processed/beetroot"
+      "item": "extradelight:roasted_beetroot"
     },
     {
       "tag": "c:mint"
@@ -37,6 +31,12 @@
     {
       "count": 2,
       "id": "extradelight:beet_mint_salad"
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
     }
   ]
 }

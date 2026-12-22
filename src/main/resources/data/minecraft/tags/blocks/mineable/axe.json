@@ -48,7 +48,8 @@
     "extradelight:coffee_cherry_crate",
     "extradelight:garlic_crate",
     "extradelight:raw_cinnamon_block",
-    "extradelight:cinnamon_stick_block"
+    "extradelight:cinnamon_stick_block",
+    "extradelight:strawberry_crate"
   ],
   "sink": [
     "extradelight:oak_sink",

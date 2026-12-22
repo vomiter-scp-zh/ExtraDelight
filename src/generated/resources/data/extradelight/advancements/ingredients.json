@@ -1633,6 +1633,18 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "sliced_strawberry": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:sliced_strawberry"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "sliced_tomato": {
       "conditions": {
         "items": [
@@ -1699,6 +1711,42 @@
           {
             "items": [
               "extradelight:stiff_peaks"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "strawberry": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:strawberry"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "strawberry_juice": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:strawberry_juice"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "strawberry_syrup_bottle": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:strawberry_syrup_bottle"
             ]
           }
         ]
@@ -1894,6 +1942,9 @@
       "dark_chocolate_chips"
     ],
     [
+      "sliced_strawberry"
+    ],
+    [
       "frosting_lime"
     ],
     [
@@ -1967,6 +2018,9 @@
     ],
     [
       "lemon_zest"
+    ],
+    [
+      "strawberry_juice"
     ],
     [
       "lemon_juice"
@@ -2044,7 +2098,13 @@
       "vinegar"
     ],
     [
+      "strawberry"
+    ],
+    [
       "pickled_onion_item"
+    ],
+    [
+      "strawberry_syrup_bottle"
     ],
     [
       "mayo_jar_item"

@@ -1,6 +1,7 @@
 {
   "values": [
     "extradelight:lemonade",
+    "extradelight:pink_lemonade",
     "extradelight:glow_berry_popsicle",
     "extradelight:fudge_popsicle",
     "extradelight:honey_popsicle",
@@ -17,6 +18,7 @@
     "extradelight:mint_chip_ice_cream",
     "extradelight:ice_cream_sundae",
     "extradelight:affogato",
-    "extradelight:grapefruit_sorbet"
+    "extradelight:grapefruit_sorbet",
+    "extradelight:strawberry_popsicle"
   ]
 }

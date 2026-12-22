@@ -4,7 +4,8 @@
     "#c:fruit/glow_berry",
     "#c:fruit/sweet_berry",
     "#c:fruit/melon",
-    "minecraft:chorus_fruit"
+    "minecraft:chorus_fruit",
+    "extradelight:strawberry"
   ],
   "original": [
     "extradelight:lemon",

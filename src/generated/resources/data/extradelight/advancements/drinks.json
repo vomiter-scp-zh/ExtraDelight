@@ -241,6 +241,18 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "pink_lemonade": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:pink_lemonade"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "pumpkin_milkshake": {
       "conditions": {
         "items": [
@@ -259,6 +271,30 @@
           {
             "items": [
               "extradelight:punch"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "strawberry_milk": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:strawberry_milk"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "strawberry_milkshake": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:strawberry_milkshake"
             ]
           }
         ]
@@ -352,7 +388,13 @@
       "glow_berry_juice"
     ],
     [
+      "pink_lemonade"
+    ],
+    [
       "sweet_berry_milkshake"
+    ],
+    [
+      "strawberry_milkshake"
     ],
     [
       "orangeade"
@@ -386,6 +428,9 @@
     ],
     [
       "xocolati"
+    ],
+    [
+      "strawberry_milk"
     ],
     [
       "cookie_dough_milkshake"

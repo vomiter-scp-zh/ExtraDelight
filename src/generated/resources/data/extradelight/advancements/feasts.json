@@ -961,6 +961,18 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "pink_lemonade_tray_item": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:pink_lemonade_tray_item"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "pork_stew_feast": {
       "conditions": {
         "items": [
@@ -1141,6 +1153,54 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "strawberry_cheesecake": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:strawberry_cheesecake"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "strawberry_cloud_cake_item": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:strawberry_cloud_cake_item"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "strawberry_pie_item": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:strawberry_pie_item"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "strawberry_shortcake_item": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:strawberry_shortcake_item"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "stuffed_apples_feast": {
       "conditions": {
         "items": [
@@ -1261,6 +1321,9 @@
       "monkey_bread_feast"
     ],
     [
+      "strawberry_cheesecake"
+    ],
+    [
       "marshmallow_slice_feast"
     ],
     [
@@ -1303,6 +1366,9 @@
       "panforte"
     ],
     [
+      "strawberry_pie_item"
+    ],
+    [
       "jelly_blue_block_item"
     ],
     [
@@ -1310,6 +1376,9 @@
     ],
     [
       "caramel_cheesecake_item"
+    ],
+    [
+      "pink_lemonade_tray_item"
     ],
     [
       "jelly_red_block_item"
@@ -1414,6 +1483,9 @@
       "baked_cod_item"
     ],
     [
+      "strawberry_shortcake_item"
+    ],
+    [
       "punch_feast"
     ],
     [
@@ -1487,6 +1559,9 @@
     ],
     [
       "curry_feast"
+    ],
+    [
+      "strawberry_cloud_cake_item"
     ],
     [
       "sticky_toffee_pudding_block"

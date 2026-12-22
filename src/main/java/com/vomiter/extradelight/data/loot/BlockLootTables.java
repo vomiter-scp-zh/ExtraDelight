@@ -349,7 +349,12 @@ public class BlockLootTables extends BlockLootSubProvider {
 				ExtraDelightItems.MALLOW_ROOT.get(), mallow);
 		this.dropOther(ExtraDelightBlocks.WILD_MALLOW_ROOT.get(), ExtraDelightItems.MALLOW_ROOT.get());
 
-		this.dropSelf(ExtraDelightBlocks.KEG.get());
+        this.dropSelf(ExtraDelightBlocks.KEG.get());
+        this.dropSelf(ExtraDelightBlocks.COPPER_KEG.get());
+        this.dropSelf(ExtraDelightBlocks.IRON_KEG.get());
+        this.dropSelf(ExtraDelightBlocks.GOLD_KEG.get());
+        this.dropSelf(ExtraDelightBlocks.DIAMOND_KEG.get());
+        this.dropSelf(ExtraDelightBlocks.NETHERITE_KEG.get());
 
 		this.dropOther(ExtraDelightBlocks.SHEET_BLOCK.get(), Items.AIR);
 		this.dropOther(ExtraDelightBlocks.TRAY_BLOCK.get(), Items.AIR);
@@ -478,6 +483,11 @@ public class BlockLootTables extends BlockLootSubProvider {
 		this.dropSelf(ExtraDelightBlocks.GOLDEN_CARROT_CRATE.get());
 
 		this.add(ExtraDelightBlocks.JAR.get(), this::createJarDrop);
+        this.add(ExtraDelightBlocks.COPPER_JAR.get(), this::createJarDrop);
+        this.add(ExtraDelightBlocks.IRON_JAR.get(), this::createJarDrop);
+        this.add(ExtraDelightBlocks.GOLD_JAR.get(), this::createJarDrop);
+        this.add(ExtraDelightBlocks.DIAMOND_JAR.get(), this::createJarDrop);
+        this.add(ExtraDelightBlocks.NETHERITE_JAR.get(), this::createJarDrop);
 
 		this.createFruitLeavesDrop(ExtraDelightBlocks.APPLE_LEAVES.get(), ExtraDelightBlocks.APPLE_SAPLING.get(),
 				Items.APPLE);
@@ -662,6 +672,23 @@ public class BlockLootTables extends BlockLootSubProvider {
 
 		this.dropSelf(ExtraDelightBlocks.APPLE_PETAL_LITTER.get());
 		this.dropSelf(ExtraDelightBlocks.HAZELNUT_PETAL_LITTER.get());
+
+        this.add(Strawberry.WILD_STRAWBERRY.get(),
+                LootTable.lootTable()
+                        .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                                .add(LootItem.lootTableItem(Strawberry.STRAWBERRY_SEED.get())))
+                        .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                                .add(LootItem.lootTableItem(Strawberry.STRAWBERRY.get()))));
+        this.createFruitBushDrop(Strawberry.STRAWBERRY_CROP.get(), Strawberry.STRAWBERRY.get(),
+                Strawberry.STRAWBERRY_SEED.get());
+        this.dropSelf(Strawberry.STRAWBERRY_CRATE.get());
+        this.dropSelf(Strawberry.STRAWBIGGY.get());
+        feast(Strawberry.PINK_LEMONADE_TRAY.get(), Strawberry.PINK_LEMONADE_TRAY_ITEM.get(), Items.GLASS_BOTTLE);
+        this.add(Strawberry.STRAWBERRY_CHEESECAKE.get(), noDrop());
+        this.add(Strawberry.STRAWBERRY_SHORTCAKE.get(), noDrop());
+        feast(Strawberry.STRAWBERRY_CLOUD_CAKE.get(), Strawberry.STRAWBERRY_CLOUD_CAKE_ITEM.get(),
+                ExtraDelightItems.TRAY.get());
+        this.add(Strawberry.STRAWBERRY_PIE.get(), noDrop());
 		
 	}
 
@@ -684,7 +711,19 @@ public class BlockLootTables extends BlockLootSubProvider {
 										.addUniformBonusCount(Enchantments.BLOCK_FORTUNE)))));
 	}
 
-	protected void createFruitLeavesDrop(Block leaves, Block sapling, Item fruit) {
+    protected void createFruitBushDrop(Block bush, Item fruit, Item seed) {
+        this.add(bush, p_249159_ -> this.applyExplosionDecay(p_249159_, LootTable.lootTable()
+                .withPool(LootPool.lootPool().add(LootItem.lootTableItem(seed)))
+                .withPool(LootPool.lootPool()
+                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(bush).setProperties(
+                                StatePropertiesPredicate.Builder.properties().hasProperty(BushStageFour.AGE, 3)))
+                        .add(LootItem.lootTableItem(fruit))
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 3.0F)))
+                        .apply(ApplyBonusCount
+                                .addUniformBonusCount(Enchantments.BLOCK_FORTUNE)))));
+    }
+
+    protected void createFruitLeavesDrop(Block leaves, Block sapling, Item fruit) {
 		this.add(leaves, (p_124101_) -> {
 			return createLeavesDrops(p_124101_, sapling, NORMAL_LEAVES_SAPLING_CHANCES)
 					.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))

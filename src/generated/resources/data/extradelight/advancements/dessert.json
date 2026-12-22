@@ -1213,6 +1213,114 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "strawberry_cheesecake_slice": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:strawberry_cheesecake_slice"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "strawberry_cloud_cake_slice": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:strawberry_cloud_cake_slice"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "strawberry_custard": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:strawberry_custard"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "strawberry_ice_cream": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:strawberry_ice_cream"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "strawberry_mousse": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:strawberry_mousse"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "strawberry_pasta": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:strawberry_pasta"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "strawberry_pie_slice": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:strawberry_pie_slice"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "strawberry_popsicle": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:strawberry_popsicle"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "strawberry_shortcake_slice": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradelight:strawberry_shortcake_slice"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "stuffed_apple": {
       "conditions": {
         "items": [
@@ -1375,6 +1483,9 @@
       "lemon_delicious"
     ],
     [
+      "strawberry_pie_slice"
+    ],
+    [
       "eton_mess"
     ],
     [
@@ -1474,6 +1585,9 @@
       "fruit_bread"
     ],
     [
+      "strawberry_popsicle"
+    ],
+    [
       "sweet_berry_custard"
     ],
     [
@@ -1522,6 +1636,9 @@
       "stuffed_apple_ice_cream"
     ],
     [
+      "strawberry_shortcake_slice"
+    ],
+    [
       "panforte_slice"
     ],
     [
@@ -1537,6 +1654,12 @@
       "caramel_apple"
     ],
     [
+      "strawberry_mousse"
+    ],
+    [
+      "strawberry_custard"
+    ],
+    [
       "cinnamon_rolls"
     ],
     [
@@ -1547,6 +1670,9 @@
     ],
     [
       "jelly_white"
+    ],
+    [
+      "strawberry_cloud_cake_slice"
     ],
     [
       "honey_custard"
@@ -1562,6 +1688,9 @@
     ],
     [
       "melon_layer_cake_slice"
+    ],
+    [
+      "strawberry_ice_cream"
     ],
     [
       "jelly_light_blue"
@@ -1615,6 +1744,9 @@
       "lime_souffle"
     ],
     [
+      "strawberry_pasta"
+    ],
+    [
       "lemon_posset"
     ],
     [
@@ -1622,6 +1754,9 @@
     ],
     [
       "rice_pudding"
+    ],
+    [
+      "strawberry_cheesecake_slice"
     ],
     [
       "affogato"
