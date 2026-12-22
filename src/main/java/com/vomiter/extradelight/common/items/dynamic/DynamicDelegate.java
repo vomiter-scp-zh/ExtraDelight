@@ -1,6 +1,7 @@
 package com.vomiter.extradelight.common.items.dynamic;
 
 import com.vomiter.extradelight.registry.ExtraDelightItems;
+import com.vomiter.extradelight.registry.Strawberry;
 import com.vomiter.extradelight.registry.SummerCitrus;
 import it.unimi.dsi.fastutil.Pair;
 import net.minecraft.world.item.Item;
@@ -42,7 +43,8 @@ public class DynamicDelegate {
                 SummerCitrus.LEMON.get(),
                 SummerCitrus.LIME.get(),
                 SummerCitrus.GRAPEFRUIT.get(),
-                SummerCitrus.ORANGE.get()
+                SummerCitrus.ORANGE.get(),
+                Strawberry.STRAWBERRY.get()
         );
     }
 

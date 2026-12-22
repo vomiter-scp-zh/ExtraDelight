@@ -53,7 +53,9 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.FoliageColor;
 import net.minecraft.world.level.block.LiquidBlock;
+import com.vomiter.extradelight.client.models.StrawberryHatModel;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
@@ -77,6 +79,7 @@ public final class ExtraDelightClientEvents {
         modBus.addListener(ExtraDelightClientEvents::registerItemColors);
         modBus.addListener(ExtraDelightClientEvents::registerParticles);
         modBus.addListener(ExtraDelightClientEvents::clientSetup);
+        modBus.addListener(ExtraDelightClientEvents::registerLayerDefinitions);
 
         MinecraftForge.EVENT_BUS.addListener(ExtraDelightClientEvents::addToolTip);
     }
@@ -304,6 +307,10 @@ public final class ExtraDelightClientEvents {
             BlockEntityRenderers.register(ExtraDelightBlockEntities.CORN_HUSK_DOLL.get(), CornHuskDollRenderer::new);
 
         });
+    }
+
+    public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(StrawberryHatModel.LAYER_LOCATION, StrawberryHatModel::createBodyLayer);
     }
 
 }

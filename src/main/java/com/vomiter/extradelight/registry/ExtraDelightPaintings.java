@@ -25,4 +25,7 @@ public class ExtraDelightPaintings {
 	public static RegistryObject<PaintingVariant> BIG_GRAPEFRUIT_SLICE = PAINTING_VARIANTS.register(
 			"big_grapefruit_slice",
 			() -> new PaintingVariant(16, 16));
+
+	public static final RegistryObject<PaintingVariant> STRAWBERRY = PAINTING_VARIANTS.register(
+			"strawberry", () -> new PaintingVariant(16, 16));
 }

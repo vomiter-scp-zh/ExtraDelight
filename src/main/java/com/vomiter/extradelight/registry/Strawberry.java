@@ -6,6 +6,7 @@ import com.vomiter.extradelight.common.blocks.crops.strawberry.StrawberryCrop;
 import com.vomiter.extradelight.common.fluids.VinegarFluidBlock;
 import com.vomiter.extradelight.common.items.EDFoods;
 import com.vomiter.extradelight.common.items.MilkshakeDrinkItem;
+import com.vomiter.extradelight.common.items.StrawberryHatItem;
 import com.vomiter.extradelight.common.items.ToolTipConsumableItem;
 import com.vomiter.extradelight.common.items.XAdeDrink;
 import com.vomiter.extradelight.util.EDItemGenerator;
@@ -227,14 +228,9 @@ public class Strawberry {
 					() -> new ToolTipConsumableItem(foodItem(EDFoods.DIPPED_STRAWBERRY), true))
 			.advancementCandy().finish();
 
-    
-    /*
-    TODO:
-	public static final RegistryObject<Item> STRAWBERRY_HAT = ExtraDelightItems.ITEMS.register("strawberry_hat",
-			() -> new ArmorItem(EDArmorMaterial.STRAWBERRY, ArmorItem.Type.HELMET,
-					new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(5))));
-     */
-    
+	public static final RegistryObject<Item> STRAWBERRY_HAT = ExtraDelightItems.ITEMS.register(
+			"strawberry_hat", StrawberryHatItem::new);
+
 	public static final RegistryObject<Item> STRAWBERRY_PATTERN_ITEM = ExtraDelightItems.ITEMS.register(
 			"strawberry_banner_item",
 			() -> new BannerPatternItem(ExtraDelightBanners.STRAWBERRY_PATTERN_TAG, stack1Item()));
