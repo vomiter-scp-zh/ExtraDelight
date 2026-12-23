@@ -1,0 +1,76 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:bread/sliced"
+    },
+    {
+      "tag": "c:nut_butter"
+    },
+    {
+      "type": "extradelight:compound",
+      "children": [
+        {
+          "tag": "c:jams"
+        },
+        {
+          "type": "extradelight:dynamic_food_ingredient",
+          "items": "extradelight:dynamic_jam",
+          "components": {
+            "extradelight:dynamic_food": {
+              "dynamic_ingredients": [
+                {
+                  "item": "extradelight:orange"
+                },
+                {
+                  "item": "extradelight:lime"
+                },
+                {
+                  "item": "extradelight:lemon"
+                },
+                {
+                  "item": "extradelight:grapefruit"
+                },
+                {
+                  "item": "minecraft:sweet_berries"
+                },
+                {
+                  "item": "minecraft:glow_berries"
+                },
+                {
+                  "item": "minecraft:apple"
+                },
+                {
+                  "item": "minecraft:golden_apple"
+                },
+                {
+                  "item": "minecraft:chorus_fruit"
+                },
+                {
+                  "item": "minecraft:melon_slice"
+                },
+                {
+                  "item": "minecraft:carrot"
+                },
+                {
+                  "item": "extradelight:mint"
+                },
+                {
+                  "item": "extradelight:strawberry"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "tag": "c:bread/sliced"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "extradelight:peanut_butter_jelly"
+  }
+}

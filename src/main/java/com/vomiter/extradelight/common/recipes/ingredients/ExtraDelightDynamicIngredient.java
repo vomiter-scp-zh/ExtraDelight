@@ -5,6 +5,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.vomiter.extradelight.DataComponents;
 import com.vomiter.extradelight.ExtraDelight;
+import com.vomiter.extradelight.common.items.dynamic.api.IDynamic;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.FriendlyByteBuf;
@@ -94,6 +95,30 @@ public class ExtraDelightDynamicIngredient extends AbstractIngredient {
     }
 
     @Override
+    public ItemStack[] getItems() {
+        ItemStack[] baseItems = super.getItems();
+        if (this.ingredients.isEmpty()) return baseItems;
+
+        List<ItemStack> examples = new ArrayList<>();
+        for (ItemStack base : baseItems) {
+            for (Ingredient ingredient : this.ingredients) {
+                for (ItemStack food : ingredient.getItems()) {
+                    if (!ingredient.test(food)) continue;
+
+                    ItemStack example = base.copyWithCount(1);
+                    ItemStack sample = food.copyWithCount(1);
+                    List<ItemStack> contents = example.getItem() instanceof IDynamic dynamic
+                            ? dynamic.getExampleIngredients(sample)
+                            : List.of(sample);
+                    DataComponents.setDynamicIngredient(example, contents);
+                    if (test(example)) examples.add(example);
+                }
+            }
+        }
+        return examples.toArray(new ItemStack[0]);
+    }
+
+    @Override
     public boolean isSimple() {
         return false;
     }
@@ -107,7 +132,7 @@ public class ExtraDelightDynamicIngredient extends AbstractIngredient {
     public JsonElement toJson() {
         JsonObject json = new JsonObject();
 
-        json.addProperty("type", "extradelight:components");
+        json.addProperty("type", ID.toString());
 
         if (this.item != null) {
             ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(this.item);

@@ -1,0 +1,43 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": {
+      "item": "minecraft:bowl"
+    },
+    "c": {
+      "item": "extradelight:chocolate_cake"
+    },
+    "j": {
+      "type": "extradelight:dynamic_food_ingredient",
+      "items": "extradelight:dynamic_jam",
+      "components": {
+        "extradelight:dynamic_food": {
+          "dynamic_ingredients": [
+            {
+              "item": "minecraft:sweet_berries"
+            }
+          ]
+        }
+      }
+    },
+    "s": {
+      "item": "minecraft:sweet_berries"
+    },
+    "t": {
+      "item": "extradelight:chocolate_custard"
+    },
+    "w": {
+      "tag": "c:whipped_cream"
+    }
+  },
+  "pattern": [
+    "sws",
+    "tcj",
+    " b "
+  ],
+  "result": {
+    "count": 1,
+    "id": "extradelight:black_forest_trifle_block"
+  }
+}

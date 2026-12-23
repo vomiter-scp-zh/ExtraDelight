@@ -18,6 +18,10 @@ public interface IDynamic {
 
     ResourceLocation getModelForIngredient(ItemStack containedFood);
 
+    default List<ItemStack> getExampleIngredients(ItemStack ingredient) {
+        return List.of(ingredient);
+    }
+
 	default List<ResourceLocation> getPieces(ItemStack itemStack){
         List<ResourceLocation> i = new ArrayList<>();
         if (!(itemStack.getItem() instanceof IDynamic)) return i;

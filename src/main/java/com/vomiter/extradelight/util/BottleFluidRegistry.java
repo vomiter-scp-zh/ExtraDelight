@@ -7,6 +7,7 @@ import java.util.Optional;
 import com.vomiter.extradelight.registry.ExtraDelightFluids;
 import com.vomiter.extradelight.registry.ExtraDelightItems;
 import com.vomiter.extradelight.common.recipes.ingredients.SizedFluidIngredient;
+import com.vomiter.extradelight.common.recipes.ingredients.ExtraDelightDynamicIngredient;
 import com.vomiter.extradelight.registry.Fermentation;
 import com.vomiter.extradelight.registry.SummerCitrus;
 import net.minecraft.world.item.ItemStack;
@@ -112,10 +113,10 @@ public class BottleFluidRegistry {
 				SizedFluidIngredient.ofFluid(ExtraDelightFluids.COCOA_NUT_BUTTER_SPREAD.FLUID.get(), bottleMB));
 		register(Ingredient.of(ModItems.HOT_COCOA.get()),
 				SizedFluidIngredient.ofFluid(ExtraDelightFluids.HOT_COCOA.FLUID.get(), bottleMB));
-//		register(
-//				DataComponentIngredient.of(false, ExtraDelightComponents.DYNAMIC_FOOD,
-//						new DynamicItemComponent(List.of("sweet_berries")), ExtraDelightItems.DYNAMIC_JAM.get()),
-//				SizedFluidIngredient.ofFluid(ExtraDelightFluids.JAM.FLUID.get(), bottleMB));
+		register(
+				new ExtraDelightDynamicIngredient(ExtraDelightItems.DYNAMIC_JAM.get(), null,
+						List.of(Ingredient.of(Items.SWEET_BERRIES))),
+				SizedFluidIngredient.ofFluid(ExtraDelightFluids.JAM.FLUID.get(), bottleMB));
 		register(Ingredient.of(ExtraDelightItems.KETCHUP.get()),
 				SizedFluidIngredient.ofFluid(ExtraDelightFluids.KETCHUP.FLUID.get(), bottleMB));
 		register(Ingredient.of(SummerCitrus.LEMON_JUICE.get()),

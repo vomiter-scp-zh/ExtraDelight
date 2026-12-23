@@ -24,15 +24,17 @@
       "item": "extradelight:dark_chocolate_syrup_bottle"
     },
     {
-      "type": "neoforge:components",
+      "type": "extradelight:dynamic_food_ingredient",
+      "items": "extradelight:dynamic_jam",
       "components": {
         "extradelight:dynamic_food": {
-          "graphics": [
-            "orange"
+          "dynamic_ingredients": [
+            {
+              "item": "extradelight:orange"
+            }
           ]
         }
-      },
-      "items": "extradelight:dynamic_jam"
+      }
     },
     {
       "item": "extradelight:orange_zest"

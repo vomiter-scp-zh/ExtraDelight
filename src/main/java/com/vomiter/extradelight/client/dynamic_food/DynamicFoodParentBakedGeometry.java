@@ -50,10 +50,15 @@ public class DynamicFoodParentBakedGeometry implements BakedModel {
 		return ModelBakery.FIRE_0.sprite();
 	}
 
+    DynamicFoodItemOverrides overrides;
+
 	@Override
 	@NotNull
 	public ItemOverrides getOverrides() {
-		return new DynamicFoodItemOverrides();
+        if (overrides == null){
+            overrides = new DynamicFoodItemOverrides();
+        }
+		return overrides;
 	}
 
 	@Override
