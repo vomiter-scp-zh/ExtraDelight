@@ -116,6 +116,8 @@ public class ExtraDelightRecipes {
             .register("dynamic_toast", DynamicToastRecipe.Serializer::new);
     public static final Supplier<RecipeSerializer<?>> DYNAMIC_SKEWER_SERIALIZER = RECIPE_SERIALIZERS
             .register("dynamic_skewer", DynamicSkewerRecipe.Serializer::new);
+    public static final Supplier<RecipeSerializer<?>> TANGHULU_SERIALIZER = RECIPE_SERIALIZERS
+            .register("tanghulu", TanghuluRecipe.Serializer::new);
 
 
 	/*
