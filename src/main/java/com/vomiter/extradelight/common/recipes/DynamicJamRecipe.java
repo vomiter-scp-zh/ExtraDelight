@@ -4,7 +4,6 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
-import com.mojang.datafixers.util.Pair;
 import com.vomiter.extradelight.DataComponents;
 import com.vomiter.extradelight.ExtraDelight;
 import com.vomiter.extradelight.common.items.dynamic.DynamicJamDelegate;
@@ -16,7 +15,6 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -81,15 +79,7 @@ public class DynamicJamRecipe extends CookingPotRecipe {
 		ItemStack stack = this.getResultItem(provider).copy();
 		if (stack.getItem() instanceof DynamicJam) {
 
-			int nutrition = 0;
-			float saturation = 0;
-			List<Pair<MobEffectInstance, Float>> effects = new ArrayList<>();
-
-//			stack.set(ExtraDelightComponents.DYNAMIC_FOOD.get(), new DynamicItemComponent(List.of(graphic)));
-//			stack.set(ExtraDelightComponents.ITEMSTACK_HANDLER.get(), ItemContainerContents.fromItems(l));
-
-
-			//stack.set(DataComponents.FOOD, food);
+            DataComponents.setDynamicCraftingSize(stack, inv.getContainerSize());
 		} else {
 			ExtraDelight.LOGGER.error("DynamicToastRecipe result not DynamicToast!");
 		}

@@ -51,7 +51,7 @@ public class DynamicToastRecipe extends ShapelessRecipe {
 	public ItemStack assemble(CraftingContainer input, RegistryAccess registries) {
 		ItemStack stack = super.getResultItem(registries).copy();
 		if (stack.getItem() instanceof DynamicToast) {
-            DataComponents.setDynamicIngredient(stack, input.getItems());
+            DataComponents.setDynamicIngredient(stack, input);
 
             /*
 			int nutrition = 0;

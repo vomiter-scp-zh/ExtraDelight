@@ -4,6 +4,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -21,6 +22,7 @@ public class DataComponents {
 
     public static final ResourceLocation DYNAMIC = ExtraDelight.modLoc("dynamic");
     public static final ResourceLocation INGREDIENTS = ExtraDelight.modLoc("ingredients");
+    public static final ResourceLocation CRAFTING_SIZE = ExtraDelight.modLoc("crafting_size");
 
     public static List<ItemStack> getDynamicIngredients(ItemStack stack){
         var root = stack.getTag();
@@ -49,6 +51,41 @@ public class DataComponents {
 
         dynamic.put(INGREDIENTS.toString(), list);
         root.put(DYNAMIC.toString(), dynamic);
+    }
+
+    public static void setDynamicIngredient(ItemStack stack, CraftingContainer container) {
+        setDynamicIngredient(stack, container.getItems());
+        setDynamicCraftingSize(stack, getCraftingSize(container));
+    }
+
+    private static int getCraftingSize(CraftingContainer container) {
+        int width = container.getWidth();
+        int height = container.getHeight();
+        int minX = width - 1;
+        int minY = height - 1;
+        int maxX = 0;
+        int maxY = 0;
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                if (container.getItem(x + y * width).isEmpty()) continue;
+                minX = Math.min(minX, x);
+                minY = Math.min(minY, y);
+                maxX = Math.max(maxX, x);
+                maxY = Math.max(maxY, y);
+            }
+        }
+        // CraftingInput in 1.21.1 trims the empty outer rows and columns.
+        return (maxX - minX + 1) * (maxY - minY + 1);
+    }
+
+    public static int getDynamicCraftingSize(ItemStack stack, int fallback) {
+        var dynamic = stack.getTagElement(DYNAMIC.toString());
+        return dynamic != null && dynamic.contains(CRAFTING_SIZE.toString(), Tag.TAG_INT)
+                ? dynamic.getInt(CRAFTING_SIZE.toString()) : fallback;
+    }
+
+    public static void setDynamicCraftingSize(ItemStack stack, int size) {
+        stack.getOrCreateTagElement(DYNAMIC.toString()).putInt(CRAFTING_SIZE.toString(), size);
     }
 
     public static final String BLOCK_STATE_TAG = "BlockStateTag";

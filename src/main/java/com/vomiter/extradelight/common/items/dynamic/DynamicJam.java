@@ -83,14 +83,18 @@ public class DynamicJam extends Item implements IDynamic {
             var food = item.getFoodProperties(entity);
             if(food != null){
                 nutrition += food.getNutrition();
-                saturation += food.getSaturationModifier();
+                saturation += food.getNutrition() * food.getSaturationModifier() * 2;
                 effects.addAll(food.getEffects());
                 foodCount ++;
             }
         }
+        if (foodCount == 0) return super.getFoodProperties(stack, entity);
+
+        int craftingSize = DataComponents.getDynamicCraftingSize(stack, foodCount);
+        float saturationModifier = nutrition == 0 ? 0 : saturation / craftingSize / (nutrition * 2);
         var foodBuilder = new FoodProperties.Builder()
                 .nutrition(nutrition)
-                .saturationMod(saturation / (float) foodCount);
+                .saturationMod(saturationModifier);
         for (Pair<MobEffectInstance, Float> effect : effects) {
             foodBuilder.effect(
                     effect::getFirst,

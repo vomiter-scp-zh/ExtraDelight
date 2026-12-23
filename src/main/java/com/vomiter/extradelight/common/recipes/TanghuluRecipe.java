@@ -29,7 +29,10 @@ public class TanghuluRecipe extends CookingPotRecipe {
         for (int slot = 0; slot < INPUT_SLOTS; slot++) {
             ItemStack skewer = input.getItem(slot);
             if (skewer.is(ExtraDelightItems.DYNAMIC_SKEWER.get())) {
-                DataComponents.setDynamicIngredient(result, DataComponents.getDynamicIngredients(skewer));
+                var ingredients = DataComponents.getDynamicIngredients(skewer);
+                DataComponents.setDynamicIngredient(result, ingredients);
+                int craftingSize = DataComponents.getDynamicCraftingSize(skewer, 0);
+                if (craftingSize > 0) DataComponents.setDynamicCraftingSize(result, craftingSize);
                 break;
             }
         }

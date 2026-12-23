@@ -29,7 +29,7 @@ public class DynamicSkewerRecipe extends ShapelessRecipe {
     public ItemStack assemble(CraftingContainer container, RegistryAccess registryAccess) {
 		ItemStack stack = super.getResultItem(registryAccess).copy();
 		if (stack.getItem() instanceof DynamicSkewer) {
-            DataComponents.setDynamicIngredient(stack, container.getItems());
+            DataComponents.setDynamicIngredient(stack, container);
 
             /*
 			int nutrition = 0;
