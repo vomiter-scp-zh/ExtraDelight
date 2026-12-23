@@ -1,8 +1,8 @@
 package com.vomiter.extradelight.common.items.dynamic.client;
 
 import com.vomiter.extradelight.DataComponents;
-import com.vomiter.extradelight.common.items.dynamic.DynamicJam;
 import com.vomiter.extradelight.common.items.dynamic.DynamicJamDelegate;
+import com.vomiter.extradelight.data.tags.ExtraDelightTags;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
@@ -34,14 +34,14 @@ public class DynamicClientHelper {
 
     public static Component getDynamicHoverNameForToast(ItemStack stack) {
         for (ItemStack item : DataComponents.getDynamicIngredients(stack)) {
-            if (item.getItem() instanceof DynamicJam) {
+            if (!item.is(ExtraDelightTags.TOAST)) {
                 return Component.translatable(
                         "item.extradelight.dynamic_toast",
                         item.getHoverName()
                 );
             }
         }
-        return null;
+        return Component.translatable("dynamic.toast");
     }
 
     public static Component getDynamicHoverNameForSkewer(ItemStack stack) {

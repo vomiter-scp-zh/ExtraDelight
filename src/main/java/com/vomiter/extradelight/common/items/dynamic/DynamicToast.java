@@ -5,6 +5,10 @@ import com.vomiter.extradelight.DataComponents;
 import com.vomiter.extradelight.ExtraDelight;
 import com.vomiter.extradelight.common.items.dynamic.api.IDynamic;
 import com.vomiter.extradelight.common.items.dynamic.client.DynamicClientHelper;
+import com.vomiter.extradelight.data.tags.ExtraDelightTags;
+import com.vomiter.extradelight.registry.ExtraDelightItems;
+import com.vomiter.extradelight.registry.Fermentation;
+import com.vomiter.extradelight.registry.SummerCitrus;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -47,9 +51,23 @@ public class DynamicToast extends Item implements IDynamic {
 
     @Override
     public ResourceLocation getModelForIngredient(ItemStack containedFood) {
-        var delegate = DynamicJamDelegate.getDelegateString(containedFood.getItem());
-        if (delegate == null) return null;
-        return ExtraDelight.modLoc(getPrefix() + delegate);
+        String topping;
+        if (containedFood.is(ExtraDelightTags.BUTTER)) {
+            topping = "butter";
+        } else if (containedFood.is(SummerCitrus.LEMON_CURD.get())) {
+            topping = "lemon_curd";
+        } else if (containedFood.is(ExtraDelightItems.PEANUT_BUTTER_BOTTLE.get())) {
+            topping = "nut_butter";
+        } else if (containedFood.is(Fermentation.YEAST_SPREAD.get())) {
+            topping = "yeast_spread";
+        } else if (containedFood.is(ExtraDelightItems.HAZELNUT_SPREAD_BOTTLE.get())) {
+            topping = "hazelnut_spread";
+        } else if (containedFood.is(ExtraDelightItems.MARSHMALLOW_FLUFF_BOTTLE.get())) {
+            topping = "marshmallow_fluff";
+        } else {
+            return null;
+        }
+        return ExtraDelight.modLoc(getPrefix() + topping);
     }
 
     @Override

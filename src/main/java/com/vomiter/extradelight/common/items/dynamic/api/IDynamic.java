@@ -36,7 +36,7 @@ public interface IDynamic {
                 i.add(ingRc);
             }
         }
-        if(i.size() <= 1){
+        if(i.isEmpty()){
             i.add(getMissingModel());
         }
 
