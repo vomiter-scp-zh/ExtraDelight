@@ -1918,5 +1918,10 @@
   "tooltip.farmersdelight.pink_lemonade": "Средняя огнестойкость, солнышко II",
   "tooltip.farmersdelight.strawberry_juice": "Небольшое исцеление",
   "tooltip.farmersdelight.strawberry_milk": "Снимает 1 вредный эффект",
-  "tooltip.farmersdelight.strawberry_milkshake": "Исцеление"
+  "tooltip.farmersdelight.strawberry_milkshake": "Исцеление",
+  "dynamic.skewer": "Динамический шампур",
+  "dynamic.tanghulu": "Динамический танхулу",
+  "item.extradelight.dynamic_skewer": "Сладкий шампур",
+  "item.extradelight.tanghulu": "Танхулу",
+  "tag.item.extradelight.skewer.sweet": "Ингредиенты для сладкого шампура"
 }

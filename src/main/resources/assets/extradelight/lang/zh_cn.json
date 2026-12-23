@@ -1918,5 +1918,10 @@
   "tooltip.farmersdelight.pink_lemonade": "中等抗火，阳光 II",
   "tooltip.farmersdelight.strawberry_juice": "少量瞬间治疗",
   "tooltip.farmersdelight.strawberry_milk": "移除1个负面效果",
-  "tooltip.farmersdelight.strawberry_milkshake": "瞬间治疗"
+  "tooltip.farmersdelight.strawberry_milkshake": "瞬间治疗",
+  "dynamic.skewer": "动态:烤串",
+  "dynamic.tanghulu": "动态:糖葫芦",
+  "item.extradelight.dynamic_skewer": "动态:烤串",
+  "item.extradelight.tanghulu": "糖葫芦",
+  "tag.item.extradelight.skewer.sweet": "甜味烤串食材"
 }

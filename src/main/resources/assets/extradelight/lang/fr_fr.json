@@ -1918,5 +1918,10 @@
   "tooltip.farmersdelight.pink_lemonade": "Résistance au feu moyenne, Rayon de soleil 2",
   "tooltip.farmersdelight.strawberry_juice": "Santé instantanée mineure",
   "tooltip.farmersdelight.strawberry_milk": "Retire 1 effet négatif",
-  "tooltip.farmersdelight.strawberry_milkshake": "Santé instantanée"
+  "tooltip.farmersdelight.strawberry_milkshake": "Santé instantanée",
+  "dynamic.skewer": "Brochette dynamique",
+  "dynamic.tanghulu": "Tanghulu dynamique",
+  "item.extradelight.dynamic_skewer": "Brochette sucrée",
+  "item.extradelight.tanghulu": "Tanghulu",
+  "tag.item.extradelight.skewer.sweet": "Ingrédients pour brochette sucrée"
 }

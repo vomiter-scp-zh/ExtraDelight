@@ -22,6 +22,7 @@ import com.vomiter.extradelight.common.items.corn.CorncobPipe;
 import com.vomiter.extradelight.common.items.corn.ShuckableCorn;
 import com.vomiter.extradelight.common.complex.dynamic_feast.DynamicContainerFeastItem;
 import com.vomiter.extradelight.common.items.dynamic.DynamicJam;
+import com.vomiter.extradelight.common.items.dynamic.DynamicSkewer;
 import com.vomiter.extradelight.common.items.dynamic.DynamicToast;
 import com.vomiter.extradelight.common.items.garlic.GarlicCureDrinkableItem;
 import com.vomiter.extradelight.common.items.garlic.GarlicCureItem;
@@ -2817,6 +2818,9 @@ public class ExtraDelightItems {
 			() -> new DynamicToast(new Item.Properties().food(EDFoods.BUTTERED_TOAST)));
 	public static final RegistryObject<Item> DYNAMIC_JAM = ITEMS.register("dynamic_jam",
 			() -> new DynamicJam(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).food(EDFoods.JAM)));
+    public static final RegistryObject<Item> DYNAMIC_SKEWER = ITEMS.register("dynamic_skewer",
+            () -> new DynamicSkewer(new Item.Properties().food(EDFoods.APPLE_CHIPS)));
+
 
 	public static final RegistryObject<Item> HAZELNUT_PETAL_LITTER_ITEM = ExtraDelightItems.ITEMS.register(
 			"hazelnut_petal_litter_item",

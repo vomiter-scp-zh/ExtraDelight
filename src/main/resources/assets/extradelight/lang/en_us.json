@@ -1922,5 +1922,10 @@
   "tooltip.farmersdelight.pink_lemonade": "Medium Fire Resist, Sunshine 2",
   "tooltip.farmersdelight.strawberry_juice": "Minor Instant Health",
   "tooltip.farmersdelight.strawberry_milk": "Removes 1 Harmful Effect",
-  "tooltip.farmersdelight.strawberry_milkshake": "Instant Health"
+  "tooltip.farmersdelight.strawberry_milkshake": "Instant Health",
+  "dynamic.skewer": "Dynamic Skewer",
+  "dynamic.tanghulu": "Dynamic Tanghulu",
+  "item.extradelight.dynamic_skewer": "Sweet Skewer",
+  "item.extradelight.tanghulu": "Tanghulu",
+  "tag.item.extradelight.skewer.sweet": "Sweet Skewer Ingredients"
 }
