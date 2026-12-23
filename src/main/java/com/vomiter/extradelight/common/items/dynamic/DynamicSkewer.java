@@ -48,12 +48,8 @@ public class DynamicSkewer extends Item implements IDynamic {
     public List<ResourceLocation> getPieces(ItemStack itemStack) {
         var raw = IDynamic.super.getPieces(itemStack);
         var with_postfix = new ArrayList<ResourceLocation>();
-        if (raw.size() != 3) return List.of(base_model, missing_model);
+        if (raw.size() != 3) return List.of(missing_model);
         for (int i = 0; i < 3; i++) {
-            if (i == 0) {
-                with_postfix.add(raw.get(i));
-                continue;
-            }
             with_postfix.add(ResourceLocation.fromNamespaceAndPath(
                     raw.get(i).getNamespace(),
                     raw.get(i).getPath() + "_" + i
