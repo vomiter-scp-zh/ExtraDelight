@@ -29,6 +29,29 @@ public class DynamicJam extends Item implements IDynamic {
 		super(properties);
 	}
 
+
+
+    @Override
+    public List<ResourceLocation> getModelAsIngredient(
+            ItemStack containerFood, ItemStack containedFood) {
+        var pieces = new ArrayList<ResourceLocation>();
+        var prefix = ((IDynamic) containerFood.getItem()).getPrefix();
+
+        for (ItemStack ingredient : DataComponents.getDynamicIngredients(containedFood)) {
+            var delegate = DynamicJamDelegate.getDelegateString(ingredient.getItem());
+            if (delegate == null) continue;
+            pieces.add(ExtraDelight.modLoc(prefix + "dynamic_jam/" + delegate));
+        }
+        return pieces;
+    }
+
+    @Override
+    public ResourceLocation getModelForIngredient(ItemStack containedFood) {
+        var delegate = DynamicJamDelegate.getDelegateString(containedFood.getItem());
+        if (delegate == null) return null;
+        return ExtraDelight.modLoc(getPrefix() + delegate);
+    }
+
     @Override
     public ResourceLocation getBaseModel() {
         return base_model;

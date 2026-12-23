@@ -13,7 +13,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class DynamicDelegate {
+public class DynamicJamDelegate {
     private static Map<Item, String> DELEGATE_MAP;
 
     public static String getDelegateString(Item delegate){

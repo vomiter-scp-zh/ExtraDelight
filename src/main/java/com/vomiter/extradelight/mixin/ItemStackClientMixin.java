@@ -2,6 +2,7 @@ package com.vomiter.extradelight.mixin;
 
 import com.vomiter.extradelight.DataComponents;
 import com.vomiter.extradelight.common.items.dynamic.DynamicJam;
+import com.vomiter.extradelight.common.items.dynamic.DynamicSkewer;
 import com.vomiter.extradelight.common.items.dynamic.DynamicToast;
 import com.vomiter.extradelight.common.items.dynamic.api.IDynamic;
 import com.vomiter.extradelight.common.items.dynamic.client.DynamicClientHelper;
@@ -43,6 +44,8 @@ public abstract class ItemStackClientMixin {
                 result = DynamicClientHelper.getDynamicHoverNameForToast(stack);
             } else if (dynamic instanceof DynamicJam) {
                 result = DynamicClientHelper.getDynamicHoverNameForJam(stack);
+            } else if (dynamic instanceof DynamicSkewer) {
+                result = DynamicClientHelper.getDynamicHoverNameForSkewer(stack);
             }
             if(result != null) cir.setReturnValue(result);
         }

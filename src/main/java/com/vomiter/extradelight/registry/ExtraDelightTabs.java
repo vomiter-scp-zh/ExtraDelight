@@ -2,15 +2,13 @@ package com.vomiter.extradelight.registry;
 
 import com.vomiter.extradelight.DataComponents;
 import com.vomiter.extradelight.ExtraDelight;
-import com.vomiter.extradelight.common.items.dynamic.DynamicDelegate;
-import net.minecraft.core.registries.BuiltInRegistries;
+import com.vomiter.extradelight.common.items.dynamic.DynamicJamDelegate;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 import java.util.List;
@@ -26,7 +24,7 @@ public class ExtraDelightTabs {
 						for (RegistryObject<? extends Item> i : ExtraDelightItems.ITEMS.getEntries()){
                             if (i == ExtraDelightItems.EASTER_EGG) continue;
                             if (i == ExtraDelightItems.DYNAMIC_JAM){
-                                DynamicDelegate.getDelegates().forEach(delegateItem -> {
+                                DynamicJamDelegate.getDelegates().forEach(delegateItem -> {
                                     var ingredient = delegateItem.getDefaultInstance();
 
                                     var jam = ExtraDelightItems.DYNAMIC_JAM.get().getDefaultInstance();

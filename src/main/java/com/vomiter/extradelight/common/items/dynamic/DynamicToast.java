@@ -46,6 +46,13 @@ public class DynamicToast extends Item implements IDynamic {
     }
 
     @Override
+    public ResourceLocation getModelForIngredient(ItemStack containedFood) {
+        var delegate = DynamicJamDelegate.getDelegateString(containedFood.getItem());
+        if (delegate == null) return null;
+        return ExtraDelight.modLoc(getPrefix() + delegate);
+    }
+
+    @Override
 	public void appendHoverText(@NotNull ItemStack stack,
                                 Level context,
                                 @NotNull List<Component> tooltip,
