@@ -22,6 +22,9 @@ public class ExtraDelightConfig {
     public static final String CATEGORY_SPOOKY = "spooky";
     public static ForgeConfigSpec.BooleanValue ALL_YEAR;
 
+    public static final String CATEGORY_BALANCE = "balance";
+    public static ForgeConfigSpec.BooleanValue INFINITE_SINK;
+
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
 
@@ -63,6 +66,12 @@ public class ExtraDelightConfig {
         ALL_YEAR = builder
                 .comment("All Year Spooky")
                 .define("allYearSpooky", false);
+        builder.pop();
+
+        builder.comment("Balance").push(CATEGORY_BALANCE);
+        INFINITE_SINK = builder
+                .comment("Should the sink/tap give infinite water? Restart the world after changing this setting.")
+                .define("infiniteSink", true);
         builder.pop();
 
         spec = builder.build();

@@ -18,6 +18,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.common.ForgeMod;
+import net.minecraftforge.common.crafting.StrictNBTIngredient;
 import net.minecraftforge.fluids.FluidStack;
 import vectorwing.farmersdelight.common.registry.ModItems;
 
@@ -155,7 +156,7 @@ public class BottleFluidRegistry {
 
 		// If we just use Items.POTION we get an item called Uncraftable Potion instead
 		// of Water Bottle
-		register(Ingredient.of(PotionUtils.setPotion(Items.POTION.getDefaultInstance(), Potions.WATER)),
+		register(StrictNBTIngredient.of(PotionUtils.setPotion(Items.POTION.getDefaultInstance(), Potions.WATER)),
 				SizedFluidIngredient.ofFluid(Fluids.WATER, bottleMB));
 
   	}

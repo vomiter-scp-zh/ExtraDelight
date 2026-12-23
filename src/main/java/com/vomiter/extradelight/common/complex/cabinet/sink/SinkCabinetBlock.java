@@ -1,8 +1,7 @@
 package com.vomiter.extradelight.common.complex.cabinet.sink;
 
+import com.vomiter.extradelight.common.complex.fluid_handler.WaterSupplyBlockEntity;
 import com.vomiter.extradelight.registry.ExtraDelightBlockEntities;
-import com.vomiter.extradelight.util.BlockEntityUtils;
-import com.vomiter.extradelight.util.BottleFluidRegistry;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -11,8 +10,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -27,14 +24,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.fluids.FluidActionResult;
-import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
-import net.minecraftforge.fluids.capability.IFluidHandlerItem;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.NotNull;
@@ -90,55 +83,21 @@ public class SinkCabinetBlock extends Block implements EntityBlock {
 		if (tileEntity instanceof SinkCabinetBlockEntity be) {
 			if (!pLevel.isClientSide) {
                 var stack = pPlayer.getItemInHand(hand);
-				if (stack.is(Items.GLASS_BOTTLE)) {
-					BlockEntityUtils.Inventory.givePlayerItemStack(
-							BottleFluidRegistry.getBottleFromFluid(new FluidStack(Fluids.WATER.getSource(), 1000)),
-							pPlayer, pLevel, pPos);
-					pPlayer.getItemInHand(hand).shrink(1);
-				} else if (stack.is(Items.POTION)) {
-					BlockEntityUtils.Inventory.givePlayerItemStack(new ItemStack(Items.GLASS_BOTTLE), pPlayer, pLevel,
-							pPos);
-					pPlayer.getItemInHand(hand).shrink(1);
-				} else {
-					IFluidHandlerItem handlerItem = FluidUtil.getFluidHandler(stack).orElse(null);
-					if (handlerItem != null) {
-
-						FluidStack f = FluidUtil.getFluidContained(stack).orElse(FluidStack.EMPTY);
-						if (f.isEmpty()) {
-							FluidActionResult far = FluidUtil.tryFillContainer(stack, be.getFluidHandler(),
-									Integer.MAX_VALUE, pPlayer, true);
-							if (far.isSuccess()) {
-								stack.shrink(1);
-								pPlayer.setItemInHand(hand, stack);
-								pPlayer.getInventory().placeItemBackInInventory(far.getResult());
-								return InteractionResult.SUCCESS;
-
-							}
-						} else {
-							FluidActionResult far = FluidUtil.tryEmptyContainer(stack, be.getFluidHandler(),
-									Integer.MAX_VALUE, pPlayer, true);
-							if (far.isSuccess()) {
-								stack.shrink(1);
-								pPlayer.setItemInHand(hand, stack);
-								pPlayer.getInventory().placeItemBackInInventory(far.getResult());
-								return InteractionResult.SUCCESS;
-
-							}
-						}
-					} else {
-                        if (pPlayer instanceof ServerPlayer serverPlayer) {
-                            NetworkHooks.openScreen(serverPlayer, be, pPos);
-                        }
-                        return InteractionResult.SUCCESS;
-					}
-				}
-			}
+                if (be.handleBottle(pPlayer, hand)) return InteractionResult.CONSUME;
+                if (!FluidUtil.getFluidHandler(stack).isPresent()) {
+                    if (pPlayer instanceof ServerPlayer serverPlayer) {
+                        NetworkHooks.openScreen(serverPlayer, be, pPos);
+                    }
+                    return InteractionResult.SUCCESS;
+                }
+                InteractionResult success = WaterSupplyBlockEntity.handleFluidCapItem(pPlayer, hand, be, stack);
+                if (success != null) return success;
+            }
 		}
 		return InteractionResult.CONSUME;
-
 	}
 
-	@Override
+    @Override
 	public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
 		if (state.getBlock() != newState.getBlock()) {
 			BlockEntity tileEntity = level.getBlockEntity(pos);

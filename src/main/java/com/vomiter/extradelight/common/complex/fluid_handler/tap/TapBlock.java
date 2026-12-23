@@ -1,8 +1,7 @@
 package com.vomiter.extradelight.common.complex.fluid_handler.tap;
 
-import com.vomiter.extradelight.util.BlockEntityUtils;
-import com.vomiter.extradelight.util.BottleFluidRegistry;
 
+import com.vomiter.extradelight.common.complex.fluid_handler.WaterSupplyBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -10,7 +9,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -25,7 +23,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -133,57 +130,22 @@ public class TapBlock extends Block implements EntityBlock {
 
     @Override
     public @NotNull InteractionResult use(@NotNull BlockState state, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand hand, BlockHitResult hitResult) {
-        var stack = pPlayer.getItemInHand(hand);
+        if (pLevel.getBlockEntity(pPos) instanceof TapBlockEntity be && !pLevel.isClientSide) {
+            var stack = pPlayer.getItemInHand(hand);
 
-		BlockEntity tileEntity = pLevel.getBlockEntity(pPos);
-		if (tileEntity instanceof TapBlockEntity be) {
-			if (!pLevel.isClientSide) {
-				if (stack.is(Items.GLASS_BOTTLE)) {
-					BlockEntityUtils.Inventory.givePlayerItemStack(
-							BottleFluidRegistry.getBottleFromFluid(new FluidStack(Fluids.WATER.getSource(), 1000)),
-							pPlayer, pLevel, pPos);
-					pPlayer.getItemInHand(hand).shrink(1);
-				} else if (stack.is(Items.POTION)) {
-					BlockEntityUtils.Inventory.givePlayerItemStack(new ItemStack(Items.GLASS_BOTTLE), pPlayer, pLevel,
-							pPos);
-					pPlayer.getItemInHand(hand).shrink(1);
-				} else {
-					IFluidHandlerItem handlerItem = FluidUtil.getFluidHandler(stack).orElse(null);
-					if (handlerItem != null) {
+            if (!be.handleBottle(pPlayer, hand) && FluidUtil.getFluidHandler(stack).isPresent()) {
+                WaterSupplyBlockEntity.handleFluidCapItem(pPlayer, hand, be, stack);
+            }
 
-						FluidStack f = FluidUtil.getFluidContained(stack).orElse(FluidStack.EMPTY);
-						if (f.isEmpty()) {
-							FluidActionResult far = FluidUtil.tryFillContainer(stack, be.getFluidHandler(),
-									Integer.MAX_VALUE, pPlayer, true);
-							if (far.isSuccess()) {
-								stack.shrink(1);
-								pPlayer.setItemInHand(hand, stack);
-								pPlayer.getInventory().placeItemBackInInventory(far.getResult());
+            Direction dir = state.getValue(FACING).getOpposite();
+            float x = pPos.getX() + 0.5F + 0.3F * dir.getStepX();
+            float z = pPos.getZ() + 0.5F + 0.3F * dir.getStepZ();
 
-							}
-						} else {
-							FluidActionResult far = FluidUtil.tryEmptyContainer(stack, be.getFluidHandler(),
-									Integer.MAX_VALUE, pPlayer, true);
-							if (far.isSuccess()) {
-								stack.shrink(1);
-								pPlayer.setItemInHand(hand, stack);
-								pPlayer.getInventory().placeItemBackInInventory(far.getResult());
+            pLevel.addParticle(ParticleTypes.DRIPPING_WATER,
+                    x, pPos.getY() + 0.25F, z, 0, 0, 0);
 
-							}
-						}
-					}
-				}
-
-				Direction dir = state.getValue(FACING).getOpposite();
-
-				float x = pPos.getX() + (0.5f + (0.3f * dir.getNormal().getX()));
-				float z = pPos.getZ() + (0.5f + (0.3f * dir.getNormal().getZ()));
-
-				pLevel.addParticle(ParticleTypes.DRIPPING_WATER, x, pPos.getY() + 0.25f, z, 0, 0, 0);
-				return InteractionResult.SUCCESS;
-			}
-		}
-		return InteractionResult.CONSUME;
-	}
-
+            return InteractionResult.SUCCESS;
+        }
+        return InteractionResult.CONSUME;
+    }
 }
