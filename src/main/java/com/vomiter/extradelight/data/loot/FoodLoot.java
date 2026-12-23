@@ -2,6 +2,7 @@ package com.vomiter.extradelight.data.loot;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.vomiter.extradelight.ExtraDelightConfig;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -33,6 +34,10 @@ public class FoodLoot extends LootModifier {
 
     @Override
     protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> generatedLoot, LootContext context) {
+        if (!ExtraDelightConfig.ENABLE_FOOD_LOOT.get()) {
+            return generatedLoot;
+        }
+
         MinecraftServer server = context.getLevel().getServer();
 
         if (server == null) {

@@ -24,6 +24,7 @@ public class ExtraDelightConfig {
 
     public static final String CATEGORY_BALANCE = "balance";
     public static ForgeConfigSpec.BooleanValue INFINITE_SINK;
+    public static ForgeConfigSpec.BooleanValue ENABLE_FOOD_LOOT;
 
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
@@ -72,6 +73,9 @@ public class ExtraDelightConfig {
         INFINITE_SINK = builder
                 .comment("Should the sink/tap give infinite water? Restart the world after changing this setting.")
                 .define("infiniteSink", true);
+        ENABLE_FOOD_LOOT = builder
+                .comment("Should food spawn in loot tables?")
+                .define("spawnFoodLoot", true);
         builder.pop();
 
         spec = builder.build();

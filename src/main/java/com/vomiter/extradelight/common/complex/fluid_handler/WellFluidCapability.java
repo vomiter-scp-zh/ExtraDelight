@@ -65,7 +65,7 @@ public class WellFluidCapability implements IFluidHandler, IFluidTank {
 	@NotNull
 	@Override
 	public FluidStack drain(FluidStack resource, FluidAction action) {
-		if (resource.isEmpty() || !resource.isFluidEqual(resource)) {
+		if (resource.isEmpty() || !resource.isFluidEqual(getFluid())) {
 			return FluidStack.EMPTY;
 		}
 		return drain(resource.getAmount(), action);
