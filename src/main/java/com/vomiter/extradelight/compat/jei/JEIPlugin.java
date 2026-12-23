@@ -7,6 +7,7 @@ import com.vomiter.extradelight.common.complex.workstations.chiller.ChillerScree
 import com.vomiter.extradelight.common.complex.workstations.vat.VatMenu;
 import com.vomiter.extradelight.common.complex.workstations.vat.VatScreen;
 import com.vomiter.extradelight.compat.jei.categories.*;
+import com.vomiter.extradelight.compat.jei.interpreters.DynamicItemInterpreter;
 import com.vomiter.extradelight.common.complex.workstations.mixingbowl.MixingBowlMenu;
 import com.vomiter.extradelight.common.complex.workstations.mixingbowl.MixingBowlScreen;
 import com.vomiter.extradelight.common.complex.workstations.oven.OvenMenu;
@@ -244,6 +245,8 @@ public class JEIPlugin implements IModPlugin {
 
 	@Override
 	public void registerItemSubtypes(ISubtypeRegistration registration) {
+		registration.registerSubtypeInterpreter(ExtraDelightItems.DYNAMIC_JAM.get(), DynamicItemInterpreter.INSTANCE);
+        registration.registerSubtypeInterpreter(ExtraDelightItems.DYNAMIC_TOAST.get(), DynamicItemInterpreter.INSTANCE);
 	}
 
 }
