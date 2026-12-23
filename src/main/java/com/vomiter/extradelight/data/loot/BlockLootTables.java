@@ -47,6 +47,8 @@ public class BlockLootTables extends BlockLootSubProvider {
 
 	private static final float[] NORMAL_LEAVES_SAPLING_CHANCES = new float[] { 0.05F * 2, 0.0625F * 2, 0.083333336F * 2,
 			0.1F * 2 };
+	private static final float[] HIGH_LEAVES_SAPLING_CHANCES = new float[] { 0.05F * 8, 0.0625F * 8, 0.083333336F * 8,
+			0.1F * 8 };
 	private static final float[] NORMAL_LEAVES_STICK_CHANCES = new float[] { 0.02F, 0.022222223F, 0.025F, 0.033333335F,
 			0.1F };
 
@@ -256,7 +258,7 @@ public class BlockLootTables extends BlockLootSubProvider {
 
 		this.add(ExtraDelightBlocks.CINNAMON_LEAVES.get(), (p_124100_) -> {
 			return createLeavesDrops(p_124100_, ExtraDelightBlocks.CINNAMON_SAPLING.get(),
-					NORMAL_LEAVES_SAPLING_CHANCES);
+					HIGH_LEAVES_SAPLING_CHANCES);
 		});
 
 		this.createFruitLeavesDrop(ExtraDelightBlocks.HAZELNUT_LEAVES.get(), ExtraDelightBlocks.HAZELNUT_SAPLING.get(),

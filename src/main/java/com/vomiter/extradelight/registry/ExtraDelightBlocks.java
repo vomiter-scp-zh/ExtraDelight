@@ -32,11 +32,14 @@ import com.vomiter.extradelight.data.loot.MiscLootTables;
 import com.vomiter.extradelight.mixin.FireMixin;
 import com.vomiter.extradelight.worldgen.features.trees.ExtraDelightTreeGrowers;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -440,7 +443,15 @@ public class ExtraDelightBlocks {
 
 
     public static final RegistryObject<Block> FLOUR = BLOCKS.register("flour", () -> new CarpetBlock(
-            BlockBehaviour.Properties.copy(Blocks.MOSS_BLOCK).strength(0.1F, 0.0F).sound(SoundType.WOOL).noOcclusion()));
+            BlockBehaviour.Properties.copy(Blocks.MOSS_BLOCK).strength(0.1F, 0.0F).sound(SoundType.WOOL).noOcclusion()) {
+        @Override
+        public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
+            if (level.isClientSide && (entity.getDeltaMovement().x != 0.0D || entity.getDeltaMovement().z != 0.0D)) {
+                level.addParticle(ParticleTypes.POOF, entity.position().x + level.random.nextFloat() - 0.5F,
+                        entity.position().y, entity.position().z + level.random.nextFloat() - 0.5F, 0, 0, 0);
+            }
+        }
+    });
 
     public static final RegistryObject<Block> VINEGAR_POT = BLOCKS.register("vinegar_pot",
             () -> new YeastPotBlock(ExtraDelightItems.VINEGAR, 8));

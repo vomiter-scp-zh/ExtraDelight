@@ -8,6 +8,8 @@ import com.vomiter.extradelight.registry.ExtraDelightBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -22,6 +24,7 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.items.IItemHandler;
 import org.jetbrains.annotations.NotNull;
 
@@ -37,6 +40,31 @@ public class DryingRackBlock extends Block implements EntityBlock {
 	@Override
 	public boolean propagatesSkylightDown(BlockState state, BlockGetter reader, BlockPos pos) {
 		return true;
+	}
+
+	@Override
+	public void updateEntityAfterFallOn(BlockGetter level, Entity entity) {
+		if (entity.isSuppressingBounce()) {
+			super.updateEntityAfterFallOn(level, entity);
+		}
+	}
+
+	@Override
+	public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, float fallDistance) {
+		if (entity.isSuppressingBounce()) {
+			super.fallOn(level, state, pos, entity, fallDistance);
+		} else {
+			entity.causeFallDamage(fallDistance, 0.0F, level.damageSources().fall());
+		}
+		bounceUp(entity);
+	}
+
+	private void bounceUp(Entity entity) {
+		Vec3 motion = entity.getDeltaMovement();
+		if (motion.y < 0.0D) {
+			double multiplier = entity instanceof LivingEntity ? 1.0D : 0.8D;
+			entity.setDeltaMovement(motion.x, -motion.y * multiplier, motion.z);
+		}
 	}
 
 	@Nonnull
