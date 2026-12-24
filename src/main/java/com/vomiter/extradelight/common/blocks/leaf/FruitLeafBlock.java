@@ -37,23 +37,24 @@ public class FruitLeafBlock extends AbstractFruitLeafBlock {
 	private final Supplier<Item> fruit;
 	private final RegistryObject<Block> petalLitter;
 	private final Supplier<SimpleParticleType> particle;
+	private final int growthDivisor;
 
 	public FruitLeafBlock(Properties p_49795_, Supplier<Item> fruit) {
-		super(p_49795_);
-		this.registerDefaultState(this.stateDefinition.any().setValue(AGE, Integer.valueOf(0))
-				.setValue(DISTANCE, Integer.valueOf(7)).setValue(PERSISTENT, false).setValue(STERILE, false));
-		this.fruit = fruit;
-		this.petalLitter = null;
-		this.particle = null;
+		this(p_49795_, fruit, null, null);
 	}
 
 	public FruitLeafBlock(Properties p_49795_, Supplier<Item> fruit, RegistryObject<Block> petalLitter, Supplier<SimpleParticleType> hazelnutPetals) {
+		this(p_49795_, fruit, petalLitter, hazelnutPetals, 1);
+	}
+
+	public FruitLeafBlock(Properties p_49795_, Supplier<Item> fruit, RegistryObject<Block> petalLitter, Supplier<SimpleParticleType> hazelnutPetals, int growthDivisor) {
 		super(p_49795_);
 		this.registerDefaultState(this.stateDefinition.any().setValue(AGE, Integer.valueOf(0))
 				.setValue(DISTANCE, Integer.valueOf(7)).setValue(PERSISTENT, false).setValue(STERILE, false));
 		this.fruit = fruit;
 		this.petalLitter = petalLitter;
 		this.particle = hazelnutPetals;
+		this.growthDivisor = growthDivisor;
 	}
 
 	@Override
@@ -77,7 +78,7 @@ public class FruitLeafBlock extends AbstractFruitLeafBlock {
 		}
 
 		if (!p_222563_.getValue(STERILE)) {
-			if (p_222566_.nextInt(100) % 1 == 0) {
+			if (p_222566_.nextInt(100) % growthDivisor == 0) {
 				int i = p_222563_.getValue(AGE);
 				if (i < 3 && p_222564_.getRawBrightness(p_222565_.above(), 0) >= 9
 						&& ForgeHooks.onCropsGrowPre(p_222564_, p_222565_, p_222563_,

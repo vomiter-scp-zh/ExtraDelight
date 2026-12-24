@@ -5,8 +5,10 @@ import java.util.Map.Entry;
 import java.util.function.Consumer;
 
 import com.vomiter.extradelight.ExtraDelight;
+import com.vomiter.extradelight.registry.AestheticBlocks;
 import com.vomiter.extradelight.registry.ExtraDelightBlocks;
 import com.vomiter.extradelight.registry.ExtraDelightItems;
+import com.vomiter.extradelight.registry.Fermentation;
 import com.vomiter.extradelight.data.tags.ExtraDelightTags;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.Advancement.Builder;
@@ -18,6 +20,7 @@ import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.advancements.critereon.ItemUsedOnLocationTrigger;
 import net.minecraft.advancements.critereon.LocationPredicate;
+import net.minecraft.advancements.critereon.MinMaxBounds;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -150,7 +153,6 @@ public class EDAdvancementGenerator implements ForgeAdvancementProvider.Advancem
 				.addCriterion("lid", InventoryChangeTrigger.TriggerInstance.hasItems(ExtraDelightItems.LID.get()))
 				.save(consumer, ExtraDelight.MOD_ID + ":lid");
 
-        /*
 		Advancement pickle = Advancement.Builder.advancement()
 				.display(Fermentation.GHERKIN_ITEM.get(),
 						Component.translatable(ExtraDelight.MOD_ID + ".advancement.pickle.name"),
@@ -159,9 +161,8 @@ public class EDAdvancementGenerator implements ForgeAdvancementProvider.Advancem
 				.parent(vat)
 				.addCriterion("pickle",
 						InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item()
-								.of(ExtraDelightTags.PICKLED).withCount(MinMaxBounds.Ints.atLeast(2))))
+								.of(ExtraDelightTags.PICKLED).withCount(MinMaxBounds.Ints.atLeast(2)).build()))
 				.save(consumer, ExtraDelight.MOD_ID + ":pickle");
-			*/
 
 		Advancement trays = Advancement.Builder.advancement()
 				.display(ExtraDelightItems.TRAY.get(),
@@ -1644,7 +1645,6 @@ public class EDAdvancementGenerator implements ForgeAdvancementProvider.Advancem
 								.hasItems(ItemPredicate.Builder.item().of(ExtraDelightItems.TAP.get()).build()))
 				.save(consumer, ExtraDelight.MOD_ID + ":tap");
 
-        /*
 		Advancement sink = Advancement.Builder.advancement()
 				.display(AestheticBlocks.SINK_ITEMS.get(0).get(),
 						Component.translatable(ExtraDelight.MOD_ID + ".advancement.sink.name"),
@@ -1653,32 +1653,30 @@ public class EDAdvancementGenerator implements ForgeAdvancementProvider.Advancem
 				.parent(tap)
 				.addCriterion("sink",
 						InventoryChangeTrigger.TriggerInstance
-								.hasItems(ItemPredicate.Builder.item().of(AestheticBlocks.SINK_ITEMS.get(0)).build()))
+								.hasItems(ItemPredicate.Builder.item().of(AestheticBlocks.SINK_ITEMS.get(0).get()).build()))
 				.save(consumer, ExtraDelight.MOD_ID + ":sink");
 
 		Advancement counter = Advancement.Builder.advancement()
-				.display(AestheticBlocks.COUNTER_CABINET_ITEMS.get(0),
+				.display(AestheticBlocks.COUNTER_CABINET_ITEMS.get(0).get(),
 						Component.translatable(ExtraDelight.MOD_ID + ".advancement.counter.name"),
 						Component.translatable(ExtraDelight.MOD_ID + ".advancement.counter.desc"), null,
 						FrameType.TASK, true, true, false)
 				.parent(start)
 				.addCriterion("counter",
 						InventoryChangeTrigger.TriggerInstance.hasItems(
-								ItemPredicate.Builder.item().of(AestheticBlocks.COUNTER_CABINET_ITEMS.get(0)).build()))
+								ItemPredicate.Builder.item().of(AestheticBlocks.COUNTER_CABINET_ITEMS.get(0).get()).build()))
 				.save(consumer, ExtraDelight.MOD_ID + ":counter");
 
 
 		Advancement juicer = Advancement.Builder.advancement()
-				.display(AestheticBlocks.COUNTER_CABINET_ITEMS.get(0),
+				.display(AestheticBlocks.COUNTER_CABINET_ITEMS.get(0).get(),
 						Component.translatable(ExtraDelight.MOD_ID + ".advancement.juicer.name"),
 						Component.translatable(ExtraDelight.MOD_ID + ".advancement.juicer.desc"), null,
 						FrameType.TASK, true, true, false)
 				.parent(start)
 				.addCriterion("juicer",
 						InventoryChangeTrigger.TriggerInstance
-								.hasItems(ItemPredicate.Builder.item().of(ExtraDelightItems.JUICER.get())))
+								.hasItems(ItemPredicate.Builder.item().of(ExtraDelightItems.JUICER.get()).build()))
 				.save(consumer, ExtraDelight.MOD_ID + ":juicer");
-
-         */
 	}
 }

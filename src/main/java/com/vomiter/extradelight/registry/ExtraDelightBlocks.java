@@ -959,7 +959,7 @@ public class ExtraDelightBlocks {
 
 	public static final RegistryObject<FruitLeafBlock> APPLE_LEAVES = BLOCKS.register("apple_leaves",
 			() -> new FruitLeafBlock(Block.Properties.copy(Blocks.ACACIA_LEAVES), () -> Items.APPLE,
-					APPLE_PETAL_LITTER, null));
+					APPLE_PETAL_LITTER, null, 6));
 	public static final RegistryObject<SaplingBlock> APPLE_SAPLING = BLOCKS.register("apple_sapling",
 			() -> new SaplingBlock(ExtraDelightTreeGrowers.APPLE,
 					Block.Properties.copy(Blocks.DARK_OAK_SAPLING)));

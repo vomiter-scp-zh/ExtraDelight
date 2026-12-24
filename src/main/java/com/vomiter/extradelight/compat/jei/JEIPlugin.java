@@ -172,6 +172,13 @@ public class JEIPlugin implements IModPlugin {
                         new ItemStack(SummerCitrus.BAKED_ALASKA_ITEM.get())),
                 VanillaTypes.ITEM_STACK, Component.translatable(ExtraDelight.MOD_ID + ".jei.info.baked_alaska"));
 
+        registry.addIngredientInfo(
+                List.of(new ItemStack(Strawberry.WILD_STRAWBERRY_ITEM.get()),
+                        new ItemStack(Strawberry.STRAWBERRY.get()), new ItemStack(Strawberry.STRAWBERRY_SEED.get())),
+                VanillaTypes.ITEM_STACK, Component.translatable(ExtraDelight.MOD_ID + ".jei.info.strawberry"));
+        registry.addIngredientInfo(new ItemStack(ExtraDelightItems.CURRY_POWDER.get()), VanillaTypes.ITEM_STACK,
+                Component.translatable(ExtraDelight.MOD_ID + ".jei.info.curry_powder"));
+
         List<ItemStack> hide = List.of(ExtraDelightItems.EASTER_EGG.get().getDefaultInstance());
         registry.getIngredientManager().removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, hide);
 
