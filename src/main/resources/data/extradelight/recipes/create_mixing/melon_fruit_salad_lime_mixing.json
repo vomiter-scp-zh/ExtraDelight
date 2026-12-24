@@ -32,5 +32,11 @@
     {
       "id": "extradelight:melon_fruit_salad_item"
     }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
   ]
 }
