@@ -330,7 +330,8 @@ public class EDItemTags3 extends ItemTagsProvider {
 		tag(ExtraDelightTags.COOKIE)
 				.add(ExtraDelightItems.APPLE_COOKIE.get(), ExtraDelightItems.GLOW_BERRY_COOKIE.get(),
 						ExtraDelightItems.PUMPKIN_COOKIE.get(), ExtraDelightItems.NUT_BUTTER_COOKIE.get(),
-						ExtraDelightItems.CHOCOLATE_COOKIE.get())
+						ExtraDelightItems.CHOCOLATE_COOKIE.get(), Items.COOKIE, ModItems.HONEY_COOKIE.get(),
+						ModItems.SWEET_BERRY_COOKIE.get())
 				.addTag(ExtraDelightTags.SUGAR_COOKIE).addTag(ExtraDelightTags.GINGERBREAD_COOKIE);
 		tag(ExtraDelightTags.COFFEE_CHERRIES).add(ExtraDelightItems.COFFEE_CHERRIES.get());
 		tag(ExtraDelightTags.GROUND_COFFEE_BEANS).add(ExtraDelightItems.GROUND_COFFEE.get());

@@ -36,6 +36,8 @@ import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.items.IItemHandler;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.List;
+
 public class JuicerBlock extends Block implements EntityBlock/* , IStyleable */ {
 	public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
@@ -104,75 +106,56 @@ public class JuicerBlock extends Block implements EntityBlock/* , IStyleable */ 
             return InteractionResult.PASS;
         }
 
-        ItemStack stack = player.getItemInHand(hand);
-        ItemStack offhandStack = player.getOffhandItem();
-
-        if (level.isClientSide) {
+        if (player.isCrouching()) {
+            juicer.extractItem(player);
+            juicer.setChanged();
+            level.sendBlockUpdated(pos, state, state, 3);
             return InteractionResult.SUCCESS;
         }
+
+        ItemStack stack = player.getItemInHand(hand);
 
         ItemStack bottleResult = BottleFluidRegistry.getBottleFromFluid(juicer.getFluidTank().getFluid());
+        for (InteractionHand interactionHand : List.of(InteractionHand.MAIN_HAND, InteractionHand.OFF_HAND)) {
+            var itemInHand = player.getItemInHand(interactionHand);
+            if (!bottleResult.isEmpty()
+                    && !itemInHand.isEmpty()
+                    && (ItemStack.isSameItem(bottleResult.getCraftingRemainingItem(), player.getItemInHand(interactionHand)))) {
+                if (juicer.getFluidTank().drain(250, IFluidHandler.FluidAction.SIMULATE).getAmount() == 250) {
+                    itemInHand.shrink(1);
+                    juicer.getFluidTank().drain(250, IFluidHandler.FluidAction.EXECUTE);
+                    BlockEntityUtils.Inventory.givePlayerItemStack(bottleResult, player, level, pos);
+                    juicer.setChanged();
+                    level.sendBlockUpdated(pos, state, state, 3);
+                    if (interactionHand.equals(InteractionHand.OFF_HAND)){
+                        player.swing(InteractionHand.OFF_HAND);
+                        return InteractionResult.CONSUME;
+                    }
+                    return InteractionResult.sidedSuccess(level.isClientSide());
+                }
+            }
+        }
 
         if (stack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM).isPresent()) {
-
-            FluidUtil.interactWithFluidHandler(player, hand, juicer.getFluidTank());
-            return InteractionResult.SUCCESS;
-        }
-
-        if (!bottleResult.isEmpty()
-                && (ItemStack.isSameItem(bottleResult.getCraftingRemainingItem(), stack)
-                || ItemStack.isSameItem(bottleResult.getCraftingRemainingItem(), offhandStack))) {
-
-
-            if (juicer.getFluidTank().drain(250, IFluidHandler.FluidAction.SIMULATE).getAmount() == 250) {
-
-                juicer.getFluidTank().drain(250, IFluidHandler.FluidAction.EXECUTE);
-
-                BlockEntityUtils.Inventory.givePlayerItemStack(bottleResult, player, level, pos);
-                stack.shrink(1);
-
-                juicer.setChanged();
-                level.sendBlockUpdated(pos, state, state, 3);
-
-                return InteractionResult.SUCCESS;
+            if (FluidUtil.interactWithFluidHandler(player, hand, juicer.getFluidTank())){
+                return InteractionResult.sidedSuccess(level.isClientSide());
             }
-
-            return InteractionResult.PASS;
         }
 
-        if (player.isCrouching()) {
-
-            juicer.extractItem(player);
-
-            juicer.setChanged();
-            level.sendBlockUpdated(pos, state, state, 3);
-
-            return InteractionResult.SUCCESS;
-        }
-
-        if (juicer.getInsertedItem().isEmpty()) {
-
-            if (stack.isEmpty()) {
-                return InteractionResult.PASS;
-            }
-
+        if (juicer.getInsertedItem().isEmpty() && !stack.isEmpty() && juicer.matchRecipe(stack).isPresent()) {
             juicer.insertItem(stack);
-
             juicer.setChanged();
             level.sendBlockUpdated(pos, state, state, 3);
+            return InteractionResult.sidedSuccess(level.isClientSide());
 
-            return InteractionResult.SUCCESS;
-        }
-
-        if (stack.isEmpty()) {
-
-            juicer.grind(player);
-
+        } else if (!juicer.getInsertedItem().isEmpty()) {
+            var result = juicer.grind(player);
             juicer.setChanged();
             level.sendBlockUpdated(pos, state, state, 3);
-
-            return InteractionResult.SUCCESS;
+            return result;
         }
+
+
 
         return InteractionResult.PASS;
     }

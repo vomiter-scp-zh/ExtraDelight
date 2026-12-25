@@ -191,13 +191,11 @@ public class JuicerBlockEntity extends ExtraDelightSyncedCapabilityBlockEntity i
 
 	}
 
-	public InteractionResult grind(Player Player) {
+	protected InteractionResult grind(Player Player) {
 		Optional<JuicerRecipe> recipeOptional = matchRecipe(getInsertedItem());
-		recipeOptional.ifPresent(r -> {
-			JuicerRecipe recipe = r;
-			if ((tank.isEmpty() || FluidStack.areFluidStackTagsEqual(recipe.getFluid(), tank.getFluid()))
+		return recipeOptional.map(recipe -> {
+            if ((tank.isEmpty() || FluidStack.areFluidStackTagsEqual(recipe.getFluid(), tank.getFluid()))
 					&& tank.fill(recipe.getFluid(), IFluidHandler.FluidAction.SIMULATE) == recipe.getFluid().getAmount()) {
-
 				if ((this.grinds + 1) < 8) {
 					grinds++;
 
@@ -214,22 +212,19 @@ public class JuicerBlockEntity extends ExtraDelightSyncedCapabilityBlockEntity i
 					for (int i = 0; i < in.getCount(); i++) {
 						if (this.level.random.nextInt(100) < recipe.percentChance) {
 							ItemStack it = recipe.getResultItem(this.level.registryAccess()).copy();
-
 							BlockEntityUtils.Inventory.dropItemInWorld(it, level, worldPosition);
 						}
-//						level.addFreshEntity(new ItemEntity(level, getBlockPos().getX(), getBlockPos().getY() + 0.5f,
-//								getBlockPos().getZ(), it));
 						tank.fill(recipe.getFluid(), IFluidHandler.FluidAction.EXECUTE);
 					}
 					items.setStackInSlot(0, ItemStack.EMPTY);
 
 				}
 				updateInventory();
+                return InteractionResult.sidedSuccess(level.isClientSide());
 			}
-		});
-
-		return InteractionResult.SUCCESS;
-	}
+            return InteractionResult.PASS;
+		}).orElse(InteractionResult.PASS);
+    }
 
 	@Override
 	public void setRecipeUsed(Recipe<?> p_300902_) {

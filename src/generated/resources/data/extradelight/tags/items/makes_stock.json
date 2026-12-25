@@ -12,7 +12,7 @@
     "minecraft:salmon",
     "minecraft:cooked_salmon",
     {
-      "id": "#forge:vegetables",
+      "id": "#c:foods/vegetable",
       "required": false
     }
   ]

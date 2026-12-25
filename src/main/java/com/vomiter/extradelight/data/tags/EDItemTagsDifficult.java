@@ -73,8 +73,7 @@ public class EDItemTagsDifficult extends ItemTagsProvider {
         tag(ExtraDelightTags.MISO_SOUP_INGREDIENTS).addTag(ExtraDelightTags.PROCESSED_CABBAGE)
                 .addTag(Tags.Items.MUSHROOMS).addTag(ExtraDelightTags.PROCESSED_CARROT)
                 .addTag(ExtraDelightTags.PROCESSED_POTATO).addTag(ExtraDelightTags.PROCESSED_ONION)
-        //.addOptionalTag(CommonTags.FOODS_SAFE_RAW_FISH.location())
-        ;
+                .addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "foods/safe_raw_fish"));
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("forge", "foods/fruits")));
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("forge", "foods/berries")));
 

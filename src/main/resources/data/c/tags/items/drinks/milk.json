@@ -1,5 +1,9 @@
 {
   "values": [
-    "extradelight:soy_milk"
+    "extradelight:soy_milk",
+    {
+      "id": "#forge:milk",
+      "required": false
+    }
   ]
 }

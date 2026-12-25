@@ -5,6 +5,9 @@
     "extradelight:pumpkin_cookie",
     "extradelight:nut_butter_cookie",
     "extradelight:chocolate_cookie",
+    "minecraft:cookie",
+    "farmersdelight:honey_cookie",
+    "farmersdelight:sweet_berry_cookie",
     "#c:foods/cookie/sugar",
     "#c:foods/cookie/gingerbread"
   ]

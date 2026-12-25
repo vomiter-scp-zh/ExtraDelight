@@ -44,7 +44,7 @@ public class ExtraDelightConfig {
         builder.comment("Recipe Integration").push(CATEGORY_RECIPES);
         DISABLE_REPLACED_DELIGHT_RECIPES = builder
                 .comment(
-                        "Disable selected recipes from Farmer's Delight when Extra Delight",
+                        "Disable selected recipes from Farmer's Delight and its addons when Extra Delight",
                         "provides a replacement recipe using its own ingredients.",
                         "",
                         "true: Better integration with Extra Delight's recipes and ingredients.",

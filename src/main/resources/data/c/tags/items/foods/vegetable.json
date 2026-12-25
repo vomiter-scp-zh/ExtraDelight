@@ -2,6 +2,11 @@
   "values": [
     "extradelight:corn_seeds",
     "extradelight:chili",
-    "extradelight:cucumber"
+    "extradelight:cucumber",
+    "minecraft:golden_carrot",
+    {
+      "id": "#forge:vegetables",
+      "required": false
+    }
   ]
 }

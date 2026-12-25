@@ -1,6 +1,10 @@
 {
   "values": [
     "extradelight:boiled_egg",
-    "extradelight:scrambled_eggs"
+    "extradelight:scrambled_eggs",
+    {
+      "id": "#forge:cooked_eggs",
+      "required": false
+    }
   ]
 }

@@ -55,7 +55,7 @@ public class EDItemTags extends ItemTagsProvider {
 		tag(ExtraDelightTags.MAKES_STOCK).add(Items.BONE)
 				.add(Items.BEEF, Items.COOKED_BEEF, Items.PORKCHOP, Items.COOKED_PORKCHOP, Items.CHICKEN,
 						Items.COOKED_CHICKEN, Items.COD, Items.COOKED_COD, Items.SALMON, Items.COOKED_SALMON)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "vegetables"));
+				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "foods/vegetable"));
 
 		tag(ExtraDelightTags.FRUIT_APPLE).add(Items.APPLE);
 		tag(ExtraDelightTags.FRUIT_GLOW_BERRY).add(Items.GLOW_BERRIES);
@@ -134,7 +134,9 @@ public class EDItemTags extends ItemTagsProvider {
 		tag(ExtraDelightTags.SOUP).add(ExtraDelightItems.CARROT_SOUP.get(), ExtraDelightItems.CACTUS_SOUP.get(),
 				ExtraDelightItems.FISH_SOUP.get(), ExtraDelightItems.OXTAIL_SOUP.get(),
 				ExtraDelightItems.POTATO_SOUP.get(), ExtraDelightItems.TOMATO_SOUP.get(), ModItems.CHICKEN_SOUP.get(),
-				ModItems.NOODLE_SOUP.get(), ModItems.PUMPKIN_SOUP.get(), ModItems.VEGETABLE_SOUP.get());
+				ModItems.NOODLE_SOUP.get(), ModItems.PUMPKIN_SOUP.get(), ModItems.VEGETABLE_SOUP.get(),
+				Items.BEETROOT_SOUP, Items.MUSHROOM_STEW, Items.RABBIT_STEW, Items.SUSPICIOUS_STEW,
+				ModItems.BAKED_COD_STEW.get(), ModItems.BEEF_STEW.get(), ModItems.BONE_BROTH.get(), ModItems.FISH_STEW.get());
 
 		tag(ExtraDelightTags.PROCESSED_ONION).add(ExtraDelightItems.SLICED_ONION.get())
 				.addOptionalTag(CommonTags.Items.CROPS_ONION.location()).addTag(CompatTags.ONION_LAYER);

@@ -1,0 +1,12 @@
+{
+  "values": [
+    "#c:foods/raw_fish",
+    {
+      "id": "#forge:foods/safe_raw_fish",
+      "required": false
+    }
+  ],
+  "remove": [
+    "minecraft:pufferfish"
+  ]
+}

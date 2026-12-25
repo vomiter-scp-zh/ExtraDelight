@@ -4,6 +4,10 @@
     "#forge:mushrooms",
     "#extradelight:processed/carrot",
     "#extradelight:processed/potato",
-    "#extradelight:processed/onion"
+    "#extradelight:processed/onion",
+    {
+      "id": "#c:foods/safe_raw_fish",
+      "required": false
+    }
   ]
 }

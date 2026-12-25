@@ -10,6 +10,7 @@ import com.vomiter.extradelight.common.recipes.ingredients.SizedFluidIngredient;
 import com.vomiter.extradelight.common.recipes.ingredients.ExtraDelightDynamicIngredient;
 import com.vomiter.extradelight.registry.Fermentation;
 import com.vomiter.extradelight.registry.SummerCitrus;
+import com.vomiter.extradelight.registry.Strawberry;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionUtils;
@@ -139,6 +140,8 @@ public class BottleFluidRegistry {
 				SizedFluidIngredient.ofFluid(ExtraDelightFluids.ORANGE_JUICE.FLUID.get(), bottleMB));
 		register(Ingredient.of(ExtraDelightItems.PEANUT_BUTTER_BOTTLE.get()),
 				SizedFluidIngredient.ofFluid(ExtraDelightFluids.NUT_BUTTER.FLUID.get(), bottleMB));
+		register(Ingredient.of(Strawberry.STRAWBERRY_JUICE.get()),
+				SizedFluidIngredient.ofFluid(ExtraDelightFluids.STRAWBERRY_JUICE.FLUID.get(), bottleMB));
 		register(Ingredient.of(ExtraDelightItems.SWEET_BERRY_JUICE.get()),
 				SizedFluidIngredient.ofFluid(ExtraDelightFluids.SWEET_BERRY_JUICE.FLUID.get(), bottleMB));
 		register(Ingredient.of(ExtraDelightItems.TEA.get()),
